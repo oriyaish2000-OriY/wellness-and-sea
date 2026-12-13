@@ -12,7 +12,7 @@ export function Footer() {
                 <Waves className="w-4 h-4 text-white" />
               </div>
               <span className="font-bold text-lg" style={{ fontFamily: "'Playfair Display', serif", color: 'white' }}>
-                WELLNESS<span className="text-coral">&amp;</span>SEA
+                WELLNESS<span className="text-coral">&amp;</span>VENUE
               </span>
             </div>
             <p className="text-sm leading-relaxed max-w-xs" style={{ color: 'rgba(255,255,255,0.55)' }}>
@@ -53,7 +53,7 @@ export function Footer() {
           </div>
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 text-xs" style={{ borderTop: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.35)' }}>
-          <span>© 2026 WELLNESS&amp;SEA. כל הזכויות שמורות.</span>
+          <span>© 2026 WELLNESS&amp;VENUE. כל הזכויות שמורות.</span>
           <div className="flex gap-5">
             <Link href="/terms" className="hover:text-white transition-colors">תנאי שימוש</Link>
             <Link href="/privacy" className="hover:text-white transition-colors">פרטיות</Link>

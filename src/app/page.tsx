@@ -93,7 +93,7 @@ export default async function HomePage() {
           </h1>
 
           <p className="text-white/75 mb-10 leading-relaxed mx-auto" style={{ fontSize: 'clamp(16px, 2vw, 19px)', maxWidth: 580, lineHeight: 1.7 }}>
-            WELLNESS&amp;SEA מחברת בין מסעדות חוף למדריכי יוגה ופילאטיס.
+            WELLNESS&amp;VENUE מחברת בין מסעדות חוף למדריכי יוגה ופילאטיס.
             השכר את החלל שלך בשעות הבוקר וצור הכנסה חדשה.
           </p>
 

@@ -32,7 +32,7 @@ export default function HostLandingPage() {
         {/* Benefits */}
         <section className="py-16 bg-cream">
           <div className="max-w-5xl mx-auto px-4">
-            <h2 className="text-2xl font-bold text-deep-ocean text-center mb-10">למה WELLNESS&amp;SEA?</h2>
+            <h2 className="text-2xl font-bold text-deep-ocean text-center mb-10">למה WELLNESS&amp;VENUE?</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 { icon: TrendingUp, title: 'הכנסה בשעות המתות', desc: 'ממוצע של ₪280 לשעה לחלל. שיעור יוגה של שעה וחצי = ₪420 ישירות לחשבון שלך.' },

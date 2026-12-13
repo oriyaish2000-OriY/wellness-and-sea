@@ -41,7 +41,7 @@ export default async function StudentDashboardPage() {
               <Waves className="w-4 h-4 text-white" />
             </div>
             <span className="font-bold text-deep-ocean hidden sm:block" style={{ fontFamily: "'Playfair Display', serif" }}>
-              WELLNESS<span className="text-coral">&amp;</span>SEA
+              WELLNESS<span className="text-coral">&amp;</span>VENUE
             </span>
           </Link>
           <nav className="flex items-center gap-4 text-sm">

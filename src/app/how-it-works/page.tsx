@@ -70,7 +70,7 @@ export default function HowItWorksPage() {
             <Waves className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-            איך WELLNESS&amp;SEA עובד?
+            איך WELLNESS&amp;VENUE עובד?
           </h1>
           <p className="text-white/80 text-lg max-w-xl mx-auto">
             פלטפורמה ישראלית המחברת מדריכות יוגה ופילאטיס עם חללי חוף ומסעדות בוטיק — בשעות הבוקר המתות.

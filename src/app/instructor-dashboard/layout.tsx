@@ -68,7 +68,7 @@ export default async function InstructorDashboardLayout({
                 color: '#0a4a4a',
               }}
             >
-              WELLNESS&amp;SEA
+              WELLNESS&amp;VENUE
             </span>
           </Link>
 
@@ -141,7 +141,7 @@ export default async function InstructorDashboardLayout({
                   color: '#ffffff',
                 }}
               >
-                WELLNESS&amp;SEA
+                WELLNESS&amp;VENUE
               </p>
               <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.5)' }}>
                 לוח ניהול מדריכה

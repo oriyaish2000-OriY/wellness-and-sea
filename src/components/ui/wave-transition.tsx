@@ -109,7 +109,7 @@ export function WaveTransition() {
             whiteSpace: 'nowrap',
           }}
         >
-          WELLNESS & SEA
+          WELLNESS & VENUE
         </div>
       </div>
     </div>

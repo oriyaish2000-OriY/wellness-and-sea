@@ -23,7 +23,7 @@ export async function Navbar() {
               <Waves className="w-4 h-4 text-white" />
             </div>
             <span className="text-deep-ocean font-bold text-lg" style={{ fontFamily: "'Playfair Display', serif", letterSpacing: '0.3px' }}>
-              WELLNESS<span className="text-coral">&amp;</span>SEA
+              WELLNESS<span className="text-coral">&amp;</span>VENUE
             </span>
           </Link>
 

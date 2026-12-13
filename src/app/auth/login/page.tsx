@@ -38,7 +38,7 @@ function LoginForm() {
             <Waves className="w-5 h-5 text-white" />
           </div>
           <span className="font-bold text-xl text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
-            WELLNESS<span style={{ color: '#e8b870' }}>&amp;</span>SEA
+            WELLNESS<span style={{ color: '#e8b870' }}>&amp;</span>VENUE
           </span>
         </Link>
         <div className="relative z-10">
@@ -50,7 +50,7 @@ function LoginForm() {
             הצטרפי לאלפי מדריכות שכבר מחברות עם חללים יוקרתיים על קו החוף.
           </p>
         </div>
-        <div className="relative z-10 text-white/40 text-xs">© 2026 WELLNESS&amp;SEA</div>
+        <div className="relative z-10 text-white/40 text-xs">© 2026 WELLNESS&amp;VENUE</div>
       </div>
 
       {/* Right panel — form */}
@@ -63,7 +63,7 @@ function LoginForm() {
                 <Waves className="w-5 h-5 text-white" />
               </div>
               <span className="font-bold text-xl text-deep-ocean" style={{ fontFamily: "'Playfair Display', serif" }}>
-                WELLNESS<span className="text-coral">&amp;</span>SEA
+                WELLNESS<span className="text-coral">&amp;</span>VENUE
               </span>
             </Link>
           </div>

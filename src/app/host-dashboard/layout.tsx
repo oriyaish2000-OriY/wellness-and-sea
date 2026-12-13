@@ -171,7 +171,7 @@ export default async function HostDashboardLayout({
               className="font-bold text-sm tracking-wide"
               style={{ color: '#0a4a4a', fontFamily: "'Playfair Display', Georgia, serif" }}
             >
-              WELLNESS&amp;SEA
+              WELLNESS&amp;VENUE
             </span>
           </Link>
 
@@ -236,7 +236,7 @@ export default async function HostDashboardLayout({
                   fontFamily: "'Playfair Display', Georgia, serif",
                 }}
               >
-                WELLNESS&amp;SEA
+                WELLNESS&amp;VENUE
               </p>
               <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.45)' }}>
                 לוח ניהול מארחת
