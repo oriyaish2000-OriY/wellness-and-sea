@@ -1,12 +1,11 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import { createClient } from '@/lib/supabase/client'
-import { Upload, X, Loader2 } from 'lucide-react'
+import { Upload, X, Loader2, AlertCircle } from 'lucide-react'
 
 interface ImageUploadProps {
-  bucket: string
-  folder: string
+  bucket?: string   // kept for API compat, ignored (server handles bucket)
+  folder?: string
   onUpload: (url: string) => void
   onRemove?: (url: string) => void
   existingUrls?: string[]
@@ -16,8 +15,7 @@ interface ImageUploadProps {
 }
 
 export function ImageUpload({
-  bucket,
-  folder,
+  folder = 'venues/general',
   onUpload,
   onRemove,
   existingUrls = [],
@@ -30,18 +28,20 @@ export function ImageUpload({
   const inputRef = useRef<HTMLInputElement>(null)
 
   const uploadFile = async (file: File): Promise<string> => {
-    const supabase = createClient()
-    const ext = file.name.split('.').pop() ?? 'jpg'
-    const filename = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
+    const form = new FormData()
+    form.set('file', file)
+    form.set('folder', folder)
 
-    const { data, error: uploadError } = await supabase.storage
-      .from(bucket)
-      .upload(filename, file, { upsert: false })
+    const res = await fetch('/api/venues/upload-image', {
+      method: 'POST',
+      body: form,
+    })
 
-    if (uploadError) throw uploadError
-
-    const { data: { publicUrl } } = supabase.storage.from(bucket).getPublicUrl(data.path)
-    return publicUrl
+    const json = await res.json()
+    if (!res.ok) {
+      throw new Error(json.error ?? `Upload failed (${res.status})`)
+    }
+    return json.url as string
   }
 
   const handleFiles = async (files: FileList) => {
@@ -61,8 +61,9 @@ export function ImageUpload({
         const url = await uploadFile(file)
         onUpload(url)
       }
-    } catch {
-      setError('שגיאה בהעלאת הקובץ. אנא נסה שוב.')
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'שגיאה לא ידועה'
+      setError(`שגיאה בהעלאת הקובץ: ${msg}`)
     } finally {
       setUploading(false)
       if (inputRef.current) inputRef.current.value = ''
@@ -142,7 +143,10 @@ export function ImageUpload({
       )}
 
       {error && (
-        <p className="text-red-500 text-sm bg-red-50 rounded-lg px-3 py-2">{error}</p>
+        <div className="flex items-start gap-2 text-red-600 bg-red-50 rounded-lg px-3 py-2">
+          <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+          <p className="text-sm">{error}</p>
+        </div>
       )}
     </div>
   )

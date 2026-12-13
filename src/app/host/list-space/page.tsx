@@ -114,8 +114,9 @@ export default function ListSpacePage() {
       <div className="pt-20 max-w-2xl mx-auto px-4 pb-16">
         {/* Header */}
         <div className="text-center py-8">
-          <h1 className="text-2xl font-bold text-deep-ocean">רישום החלל שלך</h1>
-          <p className="text-gray-500 text-sm mt-1">5 שלבים פשוטים ואתה מוכן</p>
+          <h1 className="text-2xl font-bold text-deep-ocean">רשום את החלל שלך</h1>
+          <p className="text-gray-500 text-sm mt-1">מסעדה, סטודיו, מרפסת גג, חצר — כל חלל יכול להרוויח</p>
+          <p className="text-xs text-ocean mt-1">5 שלבים פשוטים ואתה מוכן</p>
         </div>
 
         {/* Progress */}
@@ -154,7 +155,7 @@ export default function ListSpacePage() {
             <div>
               <Label>שם המקום *</Label>
               <Input
-                placeholder='לדוגמה: "דק ים רוטשילד בוקר"'
+                placeholder='לדוגמה: "סטודיו בוקר רוטשילד" / "גג פתוח בפלורנטין" / "מרפסת ים הרצליה"'
                 value={form.title}
                 onChange={e => setForm(p => ({ ...p, title: e.target.value }))}
                 className="mt-1 text-right"
@@ -186,7 +187,7 @@ export default function ListSpacePage() {
             <div>
               <Label>תיאור החלל *</Label>
               <Textarea
-                placeholder="ספר על החלל שלך – נוף, גודל, אווירה, מה שהופך אותו לייחודי..."
+                placeholder="ספר על החלל שלך – נוף, גודל, אווירה, שעות הזמינות ומה שהופך אותו לייחודי..."
                 value={form.description}
                 onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
                 className="mt-1 text-right min-h-[100px]"
@@ -237,13 +238,12 @@ export default function ListSpacePage() {
               תמונות איכותיות מגדילות הזמנות ב-70%. העלה עד 8 תמונות.
             </p>
             <ImageUpload
-              bucket="venue-images"
               folder={`venues/${Date.now()}`}
               existingUrls={images}
               onUpload={(url) => setImages(prev => [...prev, url])}
               onRemove={(url) => setImages(prev => prev.filter(u => u !== url))}
               maxFiles={8}
-              label="העלאת תמונות המקום"
+              label="העלאת תמונות החלל"
             />
             {images.length > 0 && (
               <p className="text-sm text-green-600">{images.length} תמונות הועלו בהצלחה</p>
