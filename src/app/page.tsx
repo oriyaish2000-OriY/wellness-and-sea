@@ -10,7 +10,25 @@ import { WellnessWorldInsights } from '@/components/home/wellness-world-insights
 import { createClient } from '@/lib/supabase/server'
 import { getInstructorBookings, getSavedVenues, getRecentlyVisitedVenues, getVenues } from '@/lib/supabase/queries'
 
-export default async function HomePage() {
+import { redirect } from 'next/navigation'
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ code?: string; next?: string; role?: string }>
+}) {
+  // OAuth code landed on homepage (happens when new domain isn't in Supabase allowlist yet)
+  // Forward it to the proper callback handler
+  const params = await searchParams
+  if (params.code) {
+    const qs = new URLSearchParams()
+    qs.set('code', params.code)
+    if (params.next) qs.set('next', params.next)
+    if (params.role) qs.set('role', params.role)
+    redirect(`/auth/callback?${qs.toString()}`)
+  }
+
+  // ── Normal page load ───────────────────────────────────────
   // Check auth state — personalize if instructor
   let user = null
   let isInstructor = false
