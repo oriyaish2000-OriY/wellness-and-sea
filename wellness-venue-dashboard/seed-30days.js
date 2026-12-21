@@ -25,17 +25,17 @@ const BASE2 = 'https://pub-acda276e63404977ae07339dfb0fa2dd.r2.dev'             
 
 // ── 09:00 — Feed Reel — בעלי עסקים (venue/space owners) ──────────────────────
 const FEED_VIDEOS = [
-  `${BASE2}/videos/venue-owner-app.mp4`,  // ✦ NEW — אפליקציה אמיתית + מוזיקה (passive income)
-  `${BASE}/videos/venue-owner-pro.mp4`,   // רישום מלא עם אנימציה
-  `${BASE}/videos/venues-owners.mp4`,      // שיווק בעלי חללים
-  `${BASE2}/videos/venue-owner-app.mp4`,  // ✦ NEW — חזרה שנייה
-  `${BASE}/videos/space-owner-v2.mp4`,    // גרסה 2 בעלי חלל
-  `${BASE}/videos/host-demo.mp4`,         // דמו הוסט
+  `${BASE}/videos/venue-owner-app.mp4`,  // ✦ אפליקציה אמיתית + מוזיקה
+  `${BASE}/videos/venue-owner-pro.mp4`,  // רישום מלא עם אנימציה
+  `${BASE}/videos/venues-owners.mp4`,    // שיווק בעלי חללים
+  `${BASE}/videos/venue-owner-app.mp4`,  // חזרה שנייה
+  `${BASE}/videos/space-owner-v2.mp4`,  // גרסה 2 בעלי חלל
+  `${BASE}/videos/host-demo.mp4`,        // דמו הוסט
 ]
 
 const FEED_CAPTIONS = [
-  `הפכנו את שעות הבוקר המתות למכונת הכנסות.\n\nמסעדות וחללים שסגורים עד הצהריים — עכשיו מייצרים הכנסה פסיבית של ₪3,000–₪16,000 בחודש.\n\nממלאים טופס אחד. WELLNESS&VENUE עושה את השאר.\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #חללים #הכנסה_פסיבית #מסעדות #בוקר`,
-  `בעל מסעדה שפגשנו לפני 3 חודשים סיפר:\n\n"השולחנות היו ריקים עד 12. עכשיו יש שיעור יוגה כל בוקר ועוד ₪16,000 בחודש."\n\nזה לא קסם. זו WELLNESS&VENUE.\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #הכנסה_פסיבית #מסעדות #חללים`,
+  `הפכנו את שעות הבוקר המתות למכונת הכנסות.\n\nמסעדות וחללים שסגורים עד הצהריים — עכשיו מייצרים הכנסה פסיבית שמפתיעה.\n\nממלאים טופס אחד. WELLNESS&VENUE עושה את השאר.\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #חללים #הכנסה_פסיבית #מסעדות #בוקר`,
+  `בעל מסעדה שפגשנו לפני 3 חודשים סיפר:\n\n"השולחנות היו ריקים עד 12. עכשיו יש שיעור יוגה כל בוקר — וההכנסה מדברת בעד עצמה."\n\nזה לא קסם. זו WELLNESS&VENUE.\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #הכנסה_פסיבית #מסעדות #חללים`,
   `חלל פנוי בבוקר = כסף על השולחן.\n\nמסעדות, סטודיות, גגות, גנים — כל מרחב יכול להיות אולם אימונים פרימיום.\n\nWELLNESS&VENUE מחבר ביניכם לבין המדריכות שמחפשות בדיוק אתכם.\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #חלל #השכרה #הכנסה`,
   `3 צעדים פשוטים:\n\n1️⃣ רשמו את החלל שלכם — 5 דקות\n2️⃣ קבעו שעות וזמינות\n3️⃣ קבלו הכנסה כל בוקר\n\nWELLNESS&VENUE — הפלטפורמה שעושה את זה בשבילכם.\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #עסקים #הכנסה_פסיבית #חלל`,
 ]
@@ -70,11 +70,11 @@ const PRACTITIONER_CAPTIONS = [
 
 // ── 21:00 — Story video — מדריכות + מטפלות (24h story) ──────────────────────
 const STORY_INSTRUCTOR_VIDEOS = [
-  `${BASE2}/videos/instructor-app.mp4`,     // ✦ NEW — יוגה, חללים ייחודיים + מוזיקה
+  `${BASE}/videos/instructor-app.mp4`,      // ✦ NEW — יוגה, חללים ייחודיים + מוזיקה
   `${BASE}/videos/instructors.mp4`,         // שיווק מדריכות מקורי
-  `${BASE2}/videos/practitioner-app.mp4`,   // ✦ NEW — מטפלות, חוויה ייחודית + מוזיקה
+  `${BASE}/videos/practitioner-app.mp4`,    // ✦ NEW — מטפלות, חוויה ייחודית + מוזיקה
   `${BASE}/videos/instructor-v2.mp4`,       // גרסה 2
-  `${BASE2}/videos/instructor-app.mp4`,     // ✦ NEW — חזרה שנייה
+  `${BASE}/videos/instructor-app.mp4`,      // ✦ NEW — חזרה שנייה
   `${BASE}/videos/instructor-demo.mp4`,     // דמו מדריכה
 ]
 
@@ -82,7 +82,7 @@ const STORY_INSTRUCTOR_CAPTIONS = [
   `מדריכות — ככה מתחילים להרוויח 💪\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #מדריכות #הכנסה #יוגה`,
   `המדריכות שלנו מלמדות בחללים הכי יפים בארץ 💫\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #מדריכות #פילאטיס #חלל`,
   `חוויה ייחודית לתלמידים שלך 🌊\n\nחלל שמדרבן ומעורר — לא עוד חדר השכרה.\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #מטפלות #חוויה #וולנס`,
-  `₪200–350 לשיעור בחלל על קו הים. אמיתי. 🌊\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #מדריכות #הכנסה #יוגה`,
+  `שיעור על קו הים. חלל שפותח את הנשמה. 🌊\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #מדריכות #הכנסה #יוגה`,
   `מקום שייתן לשיעור שלך אווירה שלא תשכחו ✨\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #מדריכות #מטפלות #חלל`,
   `הפרקטיס שלך מגיע לחלל מיוחד 🧘\n\nwellness-and-venue.vercel.app\n\n#wellnessvenue #מטפלות #פרקטיס #וולנס`,
 ]

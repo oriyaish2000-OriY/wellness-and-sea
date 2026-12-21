@@ -219,57 +219,20 @@ async function publishInstagramImage(
 // ─────────────────────────────────────────────
 
 /**
- * Upload an image by URL as binary multipart to FB Photos.
- * Returns { photoId, fbCdnUrl } — the FB CDN URL can be used by IG since
- * Meta's servers can always reach their own CDN (fbcdn.net), even when
- * they cannot reach ngrok / localhost URLs.
+ * Upload an image to FB Photos using the public R2 URL directly.
+ * FB servers fetch the image from the CDN server-to-server — no local download needed.
+ * Returns { photoId } ready for use in photo_stories.
  */
 async function uploadImageToFacebook(
   imageUrl: string,
   token: string
-): Promise<{ photoId?: string; fbCdnUrl?: string; error?: string }> {
-  // Step 1: Download the image locally
-  let imageBuffer: ArrayBuffer
-  let contentType = 'image/jpeg'
-  try {
-    const dlRes = await fetch(imageUrl)
-    if (!dlRes.ok) return { error: `image download failed (HTTP ${dlRes.status})` }
-    contentType = dlRes.headers.get('content-type') ?? 'image/jpeg'
-    imageBuffer = await dlRes.arrayBuffer()
-  } catch (e: unknown) {
-    return { error: `image download error — ${e instanceof Error ? e.message : String(e)}` }
-  }
+): Promise<{ photoId?: string; error?: string }> {
+  const uploadUrl = new URL(`${BASE_URL}/${PAGE_ID}/photos`)
+  uploadUrl.searchParams.set('url', imageUrl)
+  uploadUrl.searchParams.set('published', 'false')
+  uploadUrl.searchParams.set('access_token', token)
 
-  // Step 2: Upload to FB Photos as unpublished binary (bypasses URL-fetch by Meta)
-  // NOTE: Web API FormData/Blob is unreliable in Next.js server context —
-  // construct raw multipart/form-data Buffer to guarantee correct serialization.
-  const ext = contentType.includes('png') ? 'png' : 'jpg'
-  const boundary = `----WVBoundary${Date.now()}`
-  const imgBytes = Buffer.from(new Uint8Array(imageBuffer))
-  const bodyParts: Buffer[] = [
-    Buffer.from(
-      `--${boundary}\r\n` +
-      `Content-Disposition: form-data; name="source"; filename="story.${ext}"\r\n` +
-      `Content-Type: ${contentType}\r\n\r\n`
-    ),
-    imgBytes,
-    Buffer.from(
-      `\r\n--${boundary}\r\n` +
-      `Content-Disposition: form-data; name="published"\r\n\r\nfalse` +
-      `\r\n--${boundary}\r\n` +
-      `Content-Disposition: form-data; name="access_token"\r\n\r\n${token}` +
-      `\r\n--${boundary}--\r\n`
-    ),
-  ]
-  const multipartBody = Buffer.concat(bodyParts)
-
-  const uploadRes = await fetch(`${BASE_URL}/${PAGE_ID}/photos`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': `multipart/form-data; boundary=${boundary}`,
-    },
-    body: multipartBody,
-  })
+  const uploadRes = await fetch(uploadUrl.toString(), { method: 'POST' })
   const uploadData = await uploadRes.json()
 
   if (!uploadRes.ok || uploadData.error) {
@@ -277,20 +240,7 @@ async function uploadImageToFacebook(
     return { error: `FB photo upload: ${msg}` }
   }
 
-  const photoId: string = uploadData.id
-
-  // Step 3: Fetch the FB CDN URL from the uploaded photo (for IG use)
-  const metaUrl = new URL(`${BASE_URL}/${photoId}`)
-  metaUrl.searchParams.set('fields', 'images')
-  metaUrl.searchParams.set('access_token', token)
-
-  const metaRes = await fetch(metaUrl.toString())
-  const metaData = await metaRes.json()
-
-  // images[] sorted by size desc — take the largest (first)
-  const fbCdnUrl: string | undefined = metaData.images?.[0]?.source
-
-  return { photoId, fbCdnUrl }
+  return { photoId: uploadData.id as string }
 }
 
 async function publishFacebookStory(
