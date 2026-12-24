@@ -5,10 +5,16 @@ const META_API_VERSION = 'v21.0'
 // Instagram allows max 30 hashtags per post/reel.
 // The API returns a misleading "caption too long" error when exceeded.
 function limitInstagramHashtags(caption: string, max = 30): string {
-  const matches = [...caption.matchAll(/#[\u0590-\u05FFa-zA-Z0-9_]+/g)]
-  if (matches.length <= max) return caption
-  const cutAt = matches[max].index!
-  return caption.slice(0, cutAt).trimEnd()
+  const re = /#[\u0590-\u05FFa-zA-Z0-9_]+/g
+  let count = 0
+  let lastStart = caption.length
+  let m: RegExpExecArray | null
+  while ((m = re.exec(caption)) !== null) {
+    count++
+    if (count > max) { lastStart = m.index; break }
+  }
+  if (count <= max) return caption
+  return caption.slice(0, lastStart).trimEnd()
 }
 const BASE_URL = `https://graph.facebook.com/${META_API_VERSION}`
 
