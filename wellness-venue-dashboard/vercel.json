@@ -1,11 +1,13 @@
 {
   "functions": {
-    "app/api/cron/route.ts": { "maxDuration": 300 }
+    "app/api/cron/route.ts":           { "maxDuration": 300 },
+    "app/api/generate-month/route.ts": { "maxDuration": 60 }
   },
   "crons": [
-    { "path": "/api/cron", "schedule": "5 7 * * *" },
-    { "path": "/api/cron", "schedule": "5 11 * * *" },
-    { "path": "/api/cron", "schedule": "5 17 * * *" },
-    { "path": "/api/cron", "schedule": "5 19 * * *" }
+    { "path": "/api/cron",            "schedule": "5 7 * * *"   },
+    { "path": "/api/cron",            "schedule": "5 11 * * *"  },
+    { "path": "/api/cron",            "schedule": "5 17 * * *"  },
+    { "path": "/api/cron",            "schedule": "5 19 * * *"  },
+    { "path": "/api/generate-month",  "schedule": "0 6 10 * *"  }
   ]
 }
