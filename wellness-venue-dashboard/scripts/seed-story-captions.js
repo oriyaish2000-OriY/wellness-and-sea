@@ -3,9 +3,9 @@
  * seed-story-captions.js — WELLNESS&VENUE
  *
  * Seeds 30 unique captions for each of the 3 story slots:
- *   13:00 IL (UTC 10) → Instructors / Practitioners
- *   19:00 IL (UTC 16) → Students / Practitioners
- *   21:00 IL (UTC 18) → General brand
+ *   13:00 IL (UTC 11 winter / UTC 10 summer) → Instructors / Practitioners
+ *   19:00 IL (UTC 17 winter / UTC 16 summer) → Students / Practitioners
+ *   21:00 IL (UTC 19 winter / UTC 18 summer) → General brand
  *
  * Run from wellness-venue-dashboard/:
  *   node scripts/seed-story-captions.js --dry-run   ← preview only
@@ -1058,13 +1058,18 @@ function utcHour(iso) {
   return new Date(iso).getUTCHours()
 }
 
-/** Returns pool + label for a story slot */
+/** Returns pool + label + key for a story slot.
+ *  Handles both IST (UTC+2, winter/Dec) and IDT (UTC+3, summer):
+ *    13:00 IL → UTC 11 (winter) or UTC 10 (summer)
+ *    19:00 IL → UTC 17 (winter) or UTC 16 (summer)
+ *    21:00 IL → UTC 19 (winter) or UTC 18 (summer)
+ */
 function getSlot(post) {
   if (post.postType !== 'story') return null
   const h = utcHour(post.scheduledAt)
-  if (h === 10) return { pool: CAPTIONS_1300, label: '👩 13:00 instructor' }
-  if (h === 16) return { pool: CAPTIONS_1900, label: '🧘 19:00 student' }
-  if (h === 18) return { pool: CAPTIONS_2100, label: '🌙 21:00 brand' }
+  if (h === 11 || h === 10) return { pool: CAPTIONS_1300, label: '👩 13:00 instructor', key: '13' }
+  if (h === 17 || h === 16) return { pool: CAPTIONS_1900, label: '🧘 19:00 student',    key: '19' }
+  if (h === 19 || h === 18) return { pool: CAPTIONS_2100, label: '🌙 21:00 brand',      key: '21' }
   return null
 }
 
@@ -1096,18 +1101,17 @@ async function main() {
 
   console.log(`Total posts: ${posts.length}\n`)
 
-  // Separate counters per slot pool
-  const idx = { 10: 0, 16: 0, 18: 0 }
+  // Separate counters per slot pool (keyed by IL hour label)
+  const idx = { '13': 0, '19': 0, '21': 0 }
   let updated = 0, skipped = 0
 
   for (const post of posts) {
     const slot = getSlot(post)
     if (!slot) { skipped++; continue }
 
-    const h = utcHour(post.scheduledAt)
-    const capIdx = idx[h] % slot.pool.length
+    const capIdx = idx[slot.key] % slot.pool.length
     const newBody = slot.pool[capIdx]
-    idx[h]++
+    idx[slot.key]++
 
     // Preserve hashtag block if exists
     const hashBlock = extractHashtagBlock(post.caption || '')
