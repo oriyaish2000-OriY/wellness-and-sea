@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<title>WELLNESS&VENUE — 19:00 Story · מתאמנות</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0A0A0A;font-family:'Heebo',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:28px 20px;gap:20px}
+.ctrl{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:10px 24px}
+.ctrl button{background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35);color:#FB923C;border-radius:100px;padding:6px 22px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.ctrl button:hover{background:rgba(249,115,22,.25)}
+.ctrl .lbl{color:rgba(255,255,255,.3);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.ctrl .cnt{color:#FB923C;font-size:13px;font-weight:700;min-width:48px;text-align:center}
+.dots{display:flex;gap:7px;margin-top:4px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;transition:.2s}
+.dot.on{background:#FB923C;width:22px;border-radius:4px}
+
+/* Canvas: 9:16 story */
+.wrap{width:min(540px,46vw);position:relative}
+.canvas{width:1080px;height:1920px;position:relative;overflow:hidden;transform-origin:top right}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-between;padding:100px 88px}
+.slide.on{display:flex}
+
+/* Typography */
+.eye{font-size:14px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;opacity:.5}
+.h1{font-size:110px;font-weight:900;line-height:.92;letter-spacing:-2px}
+.h2{font-size:80px;font-weight:900;line-height:1.0;letter-spacing:-1.5px}
+.sub{font-size:30px;font-weight:300;line-height:1.65}
+.brand{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.url{font-size:21px;font-weight:300;opacity:.45}
+.bfoot{display:flex;align-items:center;justify-content:space-between;width:100%}
+.c-coral{color:#FB923C} .c-gold{color:#C9A84C} .c-sand{color:#F5F0E8} .c-rose{color:#FDA4AF}
+
+/* ══ SLIDE BACKGROUNDS ══ */
+
+/* S1 — Terrace dream — rich sunset */
+.s1{background:linear-gradient(185deg,#0A0205 0%,#1A0510 18%,#5C1430 42%,#C0391A 62%,#E87818 80%,#F5C040 95%,#FDF5E0 100%)}
+.s1::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 35% at 25% 5%,rgba(255,180,60,.2) 0%,transparent 65%)}
+
+/* S2 — Hidden places — dark discovery */
+.s2{background:linear-gradient(185deg,#050208 0%,#120510 20%,#3D0D28 42%,#8C2855 65%,#D45C6A 82%,#F5A060 95%,#FDF0D0 100%)}
+
+/* S3 — 6am never felt — dawn breakthrough */
+.s3{background:linear-gradient(170deg,#030106 0%,#0F0415 22%,#3A0A42 45%,#9B2068 65%,#E05C30 82%,#F5A040 95%,#FDE8B0 100%)}
+.s3::before{content:'';position:absolute;top:15%;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(255,210,80,.15) 0%,transparent 68%)}
+
+/* S4 — New place every week — adventure */
+.s4{background:linear-gradient(165deg,#060108 0%,#1A0620 28%,#5C1050 55%,#C0407A 78%,#E88028 92%,#F5C048 100%)}
+
+/* S5 — Meeting a friend — warm community */
+.s5{background:linear-gradient(175deg,#040205 0%,#180A10 22%,#4A1830 48%,#A83858 72%,#E0785A 88%,#F5C870 100%)}
+
+/* S6 — Best instructors — quality dark */
+.s6{background:#060208}
+.s6::before{content:'';position:absolute;top:-8%;right:-8%;width:85%;height:85%;background:radial-gradient(ellipse,rgba(200,70,120,.22) 0%,transparent 68%)}
+.s6::after{content:'';position:absolute;bottom:-5%;left:-5%;width:70%;height:60%;background:radial-gradient(ellipse,rgba(249,115,22,.18) 0%,transparent 68%)}
+
+/* S7 — Class in 48 hours — urgent warm */
+.s7{background:linear-gradient(175deg,#050108 0%,#1C0618 25%,#5C1838 50%,#C0405A 72%,#E87828 88%,#F5C040 100%)}
+
+/* S8 — What is the difference — comparison warm */
+.s8{background:linear-gradient(185deg,#030206 0%,#140618 25%,#420E40 50%,#B03070 72%,#E06840 88%,#F5B838 100%)}
+.s8::after{content:'';position:absolute;top:38%;left:-10%;right:-10%;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
+
+/* S9 — FOMO / they already know — dark rich */
+.s9{background:linear-gradient(170deg,#030106 0%,#0E0412 22%,#380C3A 45%,#9C2862 65%,#E05848 82%,#F5A030 96%,#FDE8A0 100%)}
+
+/* S10 — Retreat on a Tuesday — everyday luxury */
+.s10{background:linear-gradient(165deg,#040108 0%,#120418 22%,#420B40 46%,#B82A65 68%,#E06838 84%,#F5C048 100%)}
+.s10::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 40% at 15% 95%,rgba(255,200,80,.18) 0%,transparent 68%)}
+</style>
+</head>
+<body>
+
+<div class="ctrl">
+  <span class="lbl">19:00 · STORY · מתאמנות וסטודנטיות 🧘</span>
+  <button onclick="go(cur-1)">→</button>
+  <span class="cnt" id="cnt">1 / 10</span>
+  <button onclick="go(cur+1)">←</button>
+</div>
+
+<div class="wrap" id="wrap">
+<div class="canvas" id="cv">
+
+<!-- S1 · מה אם השיעור הבא שלך · Rich sunset dream -->
+<div class="slide s1 on">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-coral" style="margin-bottom:16px">WELLNESS&VENUE · 19:00 · יום 1</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;color:rgba(255,255,255,.45);margin-bottom:12px">imagine this...</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h1 c-sand" style="font-size:88px;line-height:.92;margin-bottom:36px">מה אם<br>השיעור<br>הבא שלך<br>היה על<br>טרסה? 🌊</div>
+    <div class="sub c-sand" style="opacity:.65;max-width:650px">לא חדר סגור. לא סטודיו משותף. מרחב שיפה אתך.</div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url c-coral">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- S2 · מקומות שלא ידעת שקיימים · Dark discovery -->
+<div class="slide s2">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-rose" style="margin-bottom:16px">מקומות מוסתרים 👀</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h2 c-sand" style="margin-bottom:28px">המסעדה<br>הכי יפה<br>בתל אביב...<br>פתוחה לשיעורי<br>יוגה בבוקר. 👀</div>
+    <div class="sub c-sand" style="opacity:.6;font-size:27px">ידעת?</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;color:rgba(255,255,255,.45);margin-bottom:28px">"המקום שרוב האנשים לא מכירים"</div>
+    <div class="bfoot">
+      <div class="url c-rose">wellness-and-venue.vercel.app</div>
+      <div class="brand c-sand">WELLNESS&VENUE</div>
+    </div>
+  </div>
+</div>
+
+<!-- S3 · 6 בבוקר לא הרגיש ככה מעולם · Dawn breakthrough -->
+<div class="slide s3">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-coral" style="margin-bottom:12px">morning breakthrough</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;color:rgba(255,255,255,.4);margin-bottom:16px">6:00</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h1 c-sand" style="font-size:88px;line-height:.93;margin-bottom:36px">לא הרגיש<br>ככה<br>מעולם. 🌅</div>
+    <div class="sub c-sand" style="opacity:.65;font-size:27px;max-width:620px">אני לא אדם של בוקר. עד שהתחלתי לתרגל שם.</div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url c-coral">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- S4 · כל שבוע מקום חדש · Adventure -->
+<div class="slide s4">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-coral" style="margin-bottom:16px">variety is life</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h2 c-sand" style="font-size:76px;line-height:.93;margin-bottom:36px">שבוע<br>שעבר:<br>גג בנמל.<br>השבוע:<br>טרסת ים. ✨</div>
+    <div class="sub c-sand" style="opacity:.65;font-size:26px">השבוע הבא: ?</div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url c-coral">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- S5 · השיעור שבו פגשת את החברה · Warm community -->
+<div class="slide s5">
+  <div style="position:relative;z-index:2">
+    <div class="eye" style="color:rgba(255,220,160,.55);margin-bottom:14px">connection 🤍</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h2 c-sand" style="font-size:74px;line-height:.95;margin-bottom:32px">משהו<br>בשיעורי<br>הבוקר יוצר<br>קשרים<br>אמיתיים.</div>
+    <div class="sub c-sand" style="opacity:.6;font-size:27px">אולי זה האור. אולי זה הים. 🤍</div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url c-coral">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- S6 · רק המאמנות הכי טובות · Quality dark -->
+<div class="slide s6">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-coral" style="margin-bottom:16px">quality first</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h2 c-sand" style="font-size:72px;line-height:.95;margin-bottom:30px">איך בוחרים<br>מאמנת<br>לפני שהגעת<br>לשיעור?</div>
+    <div class="sub c-sand" style="opacity:.65;font-size:26px;max-width:620px">הפרופיל שלה מספר לך הכל לפני שהגעת:</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px">
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px;text-align:center">
+        <div style="font-size:36px;margin-bottom:8px">⭐</div>
+        <div style="font-size:19px;color:rgba(255,255,255,.85)">דירוגים</div>
+      </div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px;text-align:center">
+        <div style="font-size:36px;margin-bottom:8px">🎓</div>
+        <div style="font-size:19px;color:rgba(255,255,255,.85)">הסמכות</div>
+      </div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px;text-align:center">
+        <div style="font-size:36px;margin-bottom:8px">🧘</div>
+        <div style="font-size:19px;color:rgba(255,255,255,.85)">סגנון</div>
+      </div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px;text-align:center">
+        <div style="font-size:36px;margin-bottom:8px">💬</div>
+        <div style="font-size:19px;color:rgba(255,255,255,.85)">ביקורות</div>
+      </div>
+    </div>
+    <div class="bfoot">
+      <div class="url c-coral">wellness-and-venue.vercel.app</div>
+      <div class="brand c-sand">WELLNESS&VENUE</div>
+    </div>
+  </div>
+</div>
+
+<!-- S7 · שיעור ב-48 שעות · Urgent warm -->
+<div class="slide s7">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-coral" style="margin-bottom:12px">spontaneous wellness 👇</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h1 c-sand" style="font-size:92px;line-height:.92;margin-bottom:32px">מחר<br>בבוקר<br>על הים. 🌊</div>
+    <div class="sub c-sand" style="opacity:.65;font-size:28px;max-width:600px">מתחשק לך שיעור יוגה עם נוף לים מחר? בדוק פה 👇</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:34px;color:rgba(255,255,255,.4);margin-bottom:28px">48 שעות מחיפוש לשיעור</div>
+    <div class="bfoot">
+      <div class="url c-coral">wellness-and-venue.vercel.app</div>
+      <div class="brand c-sand">WELLNESS&VENUE</div>
+    </div>
+  </div>
+</div>
+
+<!-- S8 · מה ההבדל? · Comparison warm -->
+<div class="slide s8">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-coral" style="margin-bottom:16px">comparison 🌊</div>
+  </div>
+  <div style="position:relative;z-index:2;width:100%">
+    <!-- Top half: closed room -->
+    <div style="background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;margin-bottom:16px;text-align:right">
+      <div style="font-size:22px;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:8px">יוגה בחדר סגור:</div>
+      <div style="font-size:28px;font-weight:300;color:rgba(255,255,255,.65)">60 דקות.</div>
+    </div>
+    <!-- Bottom half: sea view -->
+    <div style="background:rgba(255,150,60,.12);border:1px solid rgba(249,115,22,.35);border-radius:20px;padding:28px;text-align:right">
+      <div style="font-size:22px;font-weight:700;color:#FB923C;margin-bottom:8px">יוגה על טרסה עם ריח ים:</div>
+      <div style="font-size:28px;font-weight:700;color:#FBF7F0">חוויה שנשארת. 🌊</div>
+    </div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url c-coral">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- S9 · הן כבר יודעות / FOMO · Dark rich -->
+<div class="slide s9">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-coral" style="margin-bottom:12px">FOMO is real 😂</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <!-- Chat bubble -->
+    <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:20px 20px 4px 20px;padding:28px;margin-bottom:36px;text-align:right">
+      <div style="font-size:26px;font-weight:300;color:#FBF7F0;line-height:1.6">"חברה שלחה לי את הלינק הזה עם המסר:<br><strong style="font-weight:700">״תפסיקי להתאמן בחדר סגור״</strong> 😂"</div>
+    </div>
+    <div class="h2 c-sand" style="font-size:72px;line-height:.95">הן כבר<br>יודעות.</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="sub c-sand" style="opacity:.6;font-size:26px;margin-bottom:28px">עכשיו גם את יודעת.</div>
+    <div class="bfoot">
+      <div class="url c-coral">wellness-and-venue.vercel.app</div>
+      <div class="brand c-sand">WELLNESS&VENUE</div>
+    </div>
+  </div>
+</div>
+
+<!-- S10 · ריטריט ביום ג׳ · Everyday luxury -->
+<div class="slide s10">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-coral" style="margin-bottom:12px">everyday luxury 🤭</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:36px">
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:20px;color:rgba(255,255,255,.5)">ריטריט יוגה בחו״ל</span>
+        <span style="font-size:20px;color:rgba(255,255,255,.45);font-style:italic">אלפי שקלים</span>
+      </div>
+      <div style="text-align:center;font-size:40px;color:rgba(255,255,255,.25)">↕</div>
+      <div style="background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35);border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:20px;font-weight:700;color:#FBF7F0">יוגה על חוף הים ביום ג׳</span>
+        <span style="font-size:20px;color:#FB923C;font-weight:700">הפתעה 🤭</span>
+      </div>
+    </div>
+    <div class="h2 c-sand" style="font-size:76px;line-height:.93">ריטריט<br>ביום רגיל.</div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url c-coral">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+</div><!-- /canvas -->
+</div><!-- /wrap -->
+
+<div class="dots" id="dots">
+  <div class="dot on" onclick="go(0)"></div>
+  <div class="dot" onclick="go(1)"></div>
+  <div class="dot" onclick="go(2)"></div>
+  <div class="dot" onclick="go(3)"></div>
+  <div class="dot" onclick="go(4)"></div>
+  <div class="dot" onclick="go(5)"></div>
+  <div class="dot" onclick="go(6)"></div>
+  <div class="dot" onclick="go(7)"></div>
+  <div class="dot" onclick="go(8)"></div>
+  <div class="dot" onclick="go(9)"></div>
+</div>
+<p style="color:rgba(255,255,255,.2);font-size:11px;text-align:center;margin-top:4px">◀ ▶ keyboard · 1080×1920 · צלם כל סליידר</p>
+
+<script>
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+const cnt=document.getElementById('cnt');
+const cv=document.getElementById('cv');
+const wrap=document.getElementById('wrap');
+function scale(){const s=wrap.offsetWidth/1080;cv.style.transform=`scale(${s})`;wrap.style.height=(1920*s)+'px'}
+function go(i){
+  slides[cur].classList.remove('on');dots[cur].classList.remove('on');
+  cur=((i%10)+10)%10;
+  slides[cur].classList.add('on');dots[cur].classList.add('on');
+  cnt.textContent=`${cur+1} / 10`;
+}
+scale();window.addEventListener('resize',scale);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+</script>
+</body>
+</html>

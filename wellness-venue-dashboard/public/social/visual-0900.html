@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<title>WELLNESS&VENUE — 09:00 Feed · בעלי מרחב</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0A0A0A;font-family:'Heebo',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:28px 20px;gap:20px}
+
+/* ── NAV ── */
+.ctrl{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:100px;padding:10px 24px}
+.ctrl button{background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);color:#C9A84C;border-radius:100px;padding:6px 22px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.ctrl button:hover{background:rgba(201,168,76,0.25)}
+.ctrl .lbl{color:rgba(255,255,255,0.3);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.ctrl .cnt{color:#C9A84C;font-size:13px;font-weight:700;min-width:48px;text-align:center}
+.dots{display:flex;gap:7px;margin-top:4px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.15);cursor:pointer;transition:.2s}
+.dot.on{background:#C9A84C;width:22px;border-radius:4px}
+
+/* ── CANVAS WRAP (scales to fit screen) ── */
+.wrap{width:min(1080px,88vw);position:relative}
+.canvas{width:1080px;height:1080px;position:relative;overflow:hidden;transform-origin:top right}
+
+/* ── SLIDE ── */
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-between;padding:88px}
+.slide.on{display:flex}
+
+/* ── Typography ── */
+.eye{font-size:13px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+.h1{font-size:92px;font-weight:900;line-height:1.0;letter-spacing:-2px}
+.h2{font-size:68px;font-weight:900;line-height:1.05;letter-spacing:-1.5px}
+.h3{font-size:52px;font-weight:700;line-height:1.1}
+.sub{font-size:26px;font-weight:300;line-height:1.6}
+.brand{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.url{font-size:19px;font-weight:300;opacity:.5}
+.bfoot{display:flex;align-items:center;justify-content:space-between;width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);border-radius:100px;padding:8px 22px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#C9A84C}
+.badge.solid{background:#C9A84C;color:#0D1B2A;border-color:#C9A84C}
+.c-gold{color:#C9A84C} .c-sand{color:#FBF7F0} .c-navy{color:#0D1B2A} .c-warm{color:#F5EDD8}
+
+/* ══ SLIDE BACKGROUNDS ══ */
+
+/* S1 — Dawn gold — dark-to-sunrise gradient */
+.s1{background:linear-gradient(165deg,#0D0A05 0%,#2C1206 20%,#7A3410 42%,#C46A0A 62%,#E8A83C 80%,#FDF3DC 100%)}
+.s1::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 90% 95%,rgba(255,196,60,.3) 0%,transparent 68%)}
+
+/* S2 — Clean checklist — warm white */
+.s2{background:#F8F3ED}
+.s2::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);background-size:60px 60px}
+
+/* S3 — All spaces equal — terracotta */
+.s3{background:linear-gradient(150deg,#2C1206 0%,#6B3A1F 30%,#C4703C 65%,#E8B88A 100%)}
+
+/* S4 — Trust / profile — navy split */
+.s4{background:#0D1B2A}
+.s4::after{content:'';position:absolute;top:0;right:0;bottom:0;width:50%;background:linear-gradient(170deg,#1B4B72 0%,#0D2A42 100%);z-index:0}
+
+/* S5 — Calendar control — grid on sand */
+.s5{background:#FBF7F0;background-image:repeating-linear-gradient(0deg,transparent,transparent 107px,rgba(201,168,76,.1) 107px,rgba(201,168,76,.1) 108px),repeating-linear-gradient(90deg,transparent,transparent 107px,rgba(201,168,76,.1) 107px,rgba(201,168,76,.1) 108px)}
+
+/* S6 — Payment flow — deep navy */
+.s6{background:linear-gradient(135deg,#060D1A 0%,#0D1B2A 55%,#102240 100%)}
+
+/* S7 — Dead hours end — sunrise drama */
+.s7{background:linear-gradient(170deg,#080208 0%,#1A0510 18%,#5C0E0E 38%,#C03518 60%,#E87808 80%,#F5C040 100%)}
+
+/* S8 — Hidden asset — warm stone */
+.s8{background:linear-gradient(145deg,#3D2B1F 0%,#7A4C32 35%,#C47A45 65%,#E8B88A 100%)}
+.s8::before{content:'';position:absolute;top:-120px;right:-120px;width:720px;height:720px;border:1px solid rgba(255,255,255,.07);border-radius:50%}
+.s8::after{content:'';position:absolute;top:-200px;right:-200px;width:960px;height:960px;border:1px solid rgba(255,255,255,.04);border-radius:50%}
+
+/* S9 — They return — sage green */
+.s9{background:linear-gradient(155deg,#1A2E1A 0%,#2E5339 28%,#4A8C5C 60%,#8BC49A 85%,#D4E6D4 100%)}
+
+/* S10 — Discovery CTA — gold / navy bold */
+.s10{background:#0D1B2A}
+.s10::before{content:'';position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(135deg,#C9A84C 0%,#E8C97A 45%,#B8841E 100%);z-index:0}
+</style>
+</head>
+<body>
+
+<div class="ctrl">
+  <span class="lbl">09:00 · FEED · בעלי מרחב</span>
+  <button onclick="go(cur-1)">→</button>
+  <span class="cnt" id="cnt">1 / 10</span>
+  <button onclick="go(cur+1)">←</button>
+</div>
+
+<div class="wrap" id="wrap">
+<div class="canvas" id="cv">
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S1 · השעות הנסתרות · Dawn gold  -->
+<div class="slide s1 on">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-gold">WELLNESS&VENUE · 09:00 · יום 1</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h1 c-sand" style="font-size:108px;line-height:.92;margin-bottom:28px">של<br>מי<br>היא?</div>
+    <div class="sub c-sand" style="max-width:520px;opacity:.75">המסעדה שלך פתוחה מ-12.<br>אז מה קורה בין 6 ל-10 בבוקר?</div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url c-gold">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S2 · פשטות הרישום · Clean white  -->
+<div class="slide s2">
+  <div style="position:relative;z-index:2;text-align:right">
+    <span class="badge solid" style="margin-bottom:36px">5 דקות בלבד</span>
+    <div class="h2 c-navy" style="line-height:.95;margin-bottom:16px">רישום<br>החלל שלך<br>לוקח 5<br>דקות.</div>
+    <div style="width:52px;height:3px;background:#C9A84C;margin:20px 0 20px auto;border-radius:2px"></div>
+  </div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:16px;align-items:flex-end">
+    <div style="display:flex;gap:14px;align-items:center;font-size:24px;color:#4A3728">מעלים תמונות <span style="color:#C9A84C;font-weight:900;font-size:30px">✓</span></div>
+    <div style="display:flex;gap:14px;align-items:center;font-size:24px;color:#4A3728">בוחרים שעות זמינות <span style="color:#C9A84C;font-weight:900;font-size:30px">✓</span></div>
+    <div style="display:flex;gap:14px;align-items:center;font-size:24px;color:#4A3728">קובעים מחיר לשעה <span style="color:#C9A84C;font-weight:900;font-size:30px">✓</span></div>
+    <div style="display:flex;gap:14px;align-items:center;font-size:24px;color:#4A3728">מאמנות מגיעות אלייכם <span style="color:#C9A84C;font-weight:900;font-size:30px">✓</span></div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url" style="color:#8A7A6A">wellness-and-venue.vercel.app</div>
+    <div class="brand c-navy">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S3 · כל מרחב שווה · Terracotta  -->
+<div class="slide s3">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-warm" style="margin-bottom:12px">לא רק חזית ים</div>
+    <div class="h1 c-sand" style="font-size:84px;line-height:.95">כל<br>מרחב<br>שווה.</div>
+  </div>
+  <div style="position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%">
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+      <span style="font-size:38px">🏖️</span>
+      <span style="font-size:22px;font-weight:700;color:#FBF7F0">גג פתוח</span>
+      <span class="c-gold" style="font-size:28px;font-weight:900">✓</span>
+    </div>
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+      <span style="font-size:38px">🌿</span>
+      <span style="font-size:22px;font-weight:700;color:#FBF7F0">טרסה עם נוף</span>
+      <span class="c-gold" style="font-size:28px;font-weight:900">✓</span>
+    </div>
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+      <span style="font-size:38px">☕</span>
+      <span style="font-size:22px;font-weight:700;color:#FBF7F0">בית קפה</span>
+      <span class="c-gold" style="font-size:28px;font-weight:900">✓</span>
+    </div>
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+      <span style="font-size:38px">🏢</span>
+      <span style="font-size:22px;font-weight:700;color:#FBF7F0">חלל גדול</span>
+      <span class="c-gold" style="font-size:28px;font-weight:900">✓</span>
+    </div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url" style="color:rgba(248,230,180,.5)">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S4 · אמינות · Navy split  -->
+<div class="slide s4" style="padding:0">
+  <!-- Right half: dark -->
+  <div style="position:absolute;top:0;right:0;bottom:0;width:50%;background:linear-gradient(170deg,#1B4B72 0%,#0D2A42 100%);z-index:0;display:flex;align-items:center;justify-content:center">
+    <svg width="220" height="220" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="36" r="22" stroke="rgba(201,168,76,.55)" stroke-width="1.5"/>
+      <path d="M20 82 Q20 60 50 60 Q80 60 80 82" stroke="rgba(201,168,76,.55)" stroke-width="1.5" fill="none"/>
+      <circle cx="66" cy="24" r="13" fill="#C9A84C"/>
+      <path d="M60 24 L64 28 L73 19" stroke="#0D1B2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2;padding:88px;display:flex;flex-direction:column;justify-content:space-between;height:100%">
+    <div>
+      <div class="eye c-gold" style="margin-bottom:12px">שקיפות מוחלטת</div>
+    </div>
+    <div>
+      <div class="h2 c-sand" style="margin-bottom:20px">כבר יודעים<br>מי מגיעה.</div>
+      <div class="sub c-sand" style="font-size:22px;opacity:.65;max-width:420px">פרופיל מאומת · דירוגים אמיתיים · היסטוריית פעילות</div>
+    </div>
+    <div class="bfoot">
+      <div class="url" style="color:rgba(201,168,76,.5)">wellness-and-venue.vercel.app</div>
+      <div class="brand c-sand">WELLNESS&VENUE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S5 · שליטה מלאה · Calendar  -->
+<div class="slide s5">
+  <div style="position:relative;z-index:2;text-align:right">
+    <span class="badge" style="margin-bottom:28px">הלוח שלכם. הכללים שלכם.</span>
+  </div>
+  <div style="position:relative;z-index:2;text-align:right">
+    <div class="h2 c-navy" style="font-size:66px;line-height:.97;margin-bottom:20px">פתוח כשנוח.<br>סגור כשצריך.</div>
+    <div style="width:48px;height:3px;background:#C9A84C;margin:0 0 20px auto;border-radius:2px"></div>
+    <div class="sub" style="color:#6A5A4A;font-size:24px;max-width:540px">לוח זמינות שמגיב לאיך שהעסק שלכם עובד — לא להפך.</div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url" style="color:#8A7A6A">wellness-and-venue.vercel.app</div>
+    <div class="brand c-navy">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S6 · תשלום אוטומטי · Dark navy  -->
+<div class="slide s6">
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.18">
+    <svg width="900" height="400" viewBox="0 0 900 400">
+      <circle cx="150" cy="200" r="65" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="150" y="196" text-anchor="middle" fill="#C9A84C" font-size="17" font-family="Heebo">מדריכה</text>
+      <text x="150" y="218" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="12">מזמינה ומשלמת</text>
+      <line x1="220" y1="200" x2="348" y2="200" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="8,5"/>
+      <polygon points="348,194 364,200 348,206" fill="#C9A84C"/>
+      <circle cx="430" cy="200" r="65" fill="rgba(201,168,76,.2)" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="430" y="196" text-anchor="middle" fill="#C9A84C" font-size="16" font-family="Heebo">W&amp;V</text>
+      <text x="430" y="218" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="12">מאחד ומעביר</text>
+      <line x1="500" y1="200" x2="628" y2="200" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="8,5"/>
+      <polygon points="628,194 644,200 628,206" fill="#C9A84C"/>
+      <circle cx="720" cy="200" r="65" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="720" y="196" text-anchor="middle" fill="#C9A84C" font-size="17" font-family="Heebo">חלל</text>
+      <text x="720" y="218" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="12">מקבל תשלום</text>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="eye c-gold" style="opacity:.5;margin-bottom:14px">מודל תשלום</div>
+    <div class="h1 c-sand" style="font-size:96px;line-height:.95">הכסף<br>מגיע.</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="sub c-sand" style="opacity:.6;font-size:28px;margin-bottom:36px">אוטומטית. בלי רדיפה. בלי המתנה.</div>
+    <div class="bfoot">
+      <div class="url" style="color:rgba(201,168,76,.45)">wellness-and-venue.vercel.app</div>
+      <div class="brand c-sand">WELLNESS&VENUE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S7 · שעות מתות — לא עוד · Sunrise drama  -->
+<div class="slide s7">
+  <div style="position:absolute;bottom:300px;left:50%;transform:translateX(-50%);opacity:.4">
+    <svg width="500" height="200" viewBox="0 0 500 200">
+      <line x1="0" y1="150" x2="500" y2="150" stroke="rgba(255,200,80,.8)" stroke-width="1"/>
+      <path d="M 100,150 A 150,150 0 0 1 400,150" fill="none" stroke="rgba(255,200,80,.6)" stroke-width="2"/>
+      <line x1="250" y1="150" x2="250" y2="10" stroke="rgba(255,200,80,.5)" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <line x1="250" y1="150" x2="80" y2="70" stroke="rgba(255,200,80,.3)" stroke-width="1" stroke-dasharray="5,7"/>
+      <line x1="250" y1="150" x2="420" y2="70" stroke="rgba(255,200,80,.3)" stroke-width="1" stroke-dasharray="5,7"/>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="h1 c-sand" style="font-size:76px;line-height:1.0;margin-bottom:20px">שעות מתות<br>— לא עוד.</div>
+    <div class="eye c-gold" style="font-size:17px;opacity:.75;letter-spacing:.12em">הפלטפורמה שהופכת בוקר ריק להכנסה</div>
+  </div>
+  <div class="bfoot" style="position:relative;z-index:2">
+    <div class="url" style="color:rgba(248,230,160,.5)">wellness-and-venue.vercel.app</div>
+    <div class="brand c-sand">WELLNESS&VENUE</div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S8 · הנכס הנסתר · Warm stone  -->
+<div class="slide s8">
+  <div style="position:relative;z-index:2">
+    <div class="eye c-sand" style="opacity:.45;margin-bottom:18px">הנכס הנסתר שלכם</div>
+    <div class="h2 c-sand" style="line-height:.97">המרחב<br>שלכם שווה<br>יותר.</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-end;margin-bottom:36px">
+      <div style="display:flex;gap:14px;align-items:center;font-size:26px;color:#FBF7F0;opacity:.82">אור טבעי <span style="width:9px;height:9px;border-radius:50%;background:#C9A84C;flex-shrink:0"></span></div>
+      <div style="display:flex;gap:14px;align-items:center;font-size:26px;color:#FBF7F0;opacity:.82">נוף לים <span style="width:9px;height:9px;border-radius:50%;background:#C9A84C;flex-shrink:0"></span></div>
+      <div style="display:flex;gap:14px;align-items:center;font-size:26px;color:#FBF7F0;opacity:.82">אטמוספרה ים-תיכונית <span style="width:9px;height:9px;border-radius:50%;background:#C9A84C;flex-shrink:0"></span></div>
+      <div style="display:flex;gap:14px;align-items:center;font-size:26px;color:#FBF7F0;opacity:.82">מרחב פתוח <span style="width:9px;height:9px;border-radius:50%;background:#C9A84C;flex-shrink:0"></span></div>
+    </div>
+    <div class="bfoot">
+      <div class="url" style="color:rgba(248,218,180,.45)">wellness-and-venue.vercel.app</div>
+      <div class="brand c-sand">WELLNESS&VENUE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S9 · הן חוזרות · Sage green  -->
+<div class="slide s9">
+  <div style="position:absolute;inset:0;overflow:hidden;opacity:.25">
+    <svg width="1080" height="1080" viewBox="0 0 1080 1080">
+      <circle cx="540" cy="400" r="32" fill="rgba(255,255,255,.25)"/>
+      <circle cx="370" cy="295" r="22" fill="rgba(255,255,255,.18)"/>
+      <circle cx="710" cy="295" r="22" fill="rgba(255,255,255,.18)"/>
+      <circle cx="265" cy="445" r="16" fill="rgba(255,255,255,.12)"/>
+      <circle cx="815" cy="445" r="16" fill="rgba(255,255,255,.12)"/>
+      <circle cx="445" cy="240" r="13" fill="rgba(255,255,255,.1)"/>
+      <circle cx="635" cy="240" r="13" fill="rgba(255,255,255,.1)"/>
+      <line x1="540" y1="400" x2="370" y2="295" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+      <line x1="540" y1="400" x2="710" y2="295" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+      <line x1="370" y1="295" x2="265" y2="445" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+      <line x1="710" y1="295" x2="815" y2="445" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+      <line x1="370" y1="295" x2="445" y2="240" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+      <line x1="710" y1="295" x2="635" y2="240" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="eye c-sand" style="opacity:.5;margin-bottom:18px">לקוחות חוזרות</div>
+    <div class="h1 c-sand" style="font-size:100px;line-height:.92">הן<br>חוזרות.</div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="sub c-sand" style="opacity:.7;font-size:27px;max-width:520px;margin-bottom:36px">מאמנת שאוהבת את החלל שלכם תביא איתה עוד מאמנות.</div>
+    <div class="bfoot">
+      <div class="url" style="color:rgba(255,255,255,.35)">wellness-and-venue.vercel.app</div>
+      <div class="brand c-sand">WELLNESS&VENUE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- S10 · Discovery CTA · Gold + navy bold  -->
+<div class="slide s10" style="padding:0">
+  <div style="position:relative;z-index:2;padding:88px 88px 0;height:52%;display:flex;align-items:flex-end">
+    <div class="h1 c-navy" style="font-size:88px;line-height:.9;padding-bottom:40px">הן<br>מחפשות.</div>
+  </div>
+  <div style="position:relative;z-index:2;padding:0 88px 88px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+    <div class="h2 c-sand" style="font-size:72px;line-height:.95;margin-top:36px">אתם<br>שם?</div>
+    <div>
+      <div class="sub c-sand" style="opacity:.55;font-size:22px;margin-bottom:28px">מדריכות יוגה ופילאטיס מחפשות מרחב עכשיו.</div>
+      <div class="bfoot">
+        <div class="url c-gold">wellness-and-venue.vercel.app</div>
+        <div class="brand c-sand">WELLNESS&VENUE</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /canvas -->
+</div><!-- /wrap -->
+
+<div class="dots" id="dots">
+  <div class="dot on" onclick="go(0)"></div>
+  <div class="dot" onclick="go(1)"></div>
+  <div class="dot" onclick="go(2)"></div>
+  <div class="dot" onclick="go(3)"></div>
+  <div class="dot" onclick="go(4)"></div>
+  <div class="dot" onclick="go(5)"></div>
+  <div class="dot" onclick="go(6)"></div>
+  <div class="dot" onclick="go(7)"></div>
+  <div class="dot" onclick="go(8)"></div>
+  <div class="dot" onclick="go(9)"></div>
+</div>
+
+<p style="color:rgba(255,255,255,.2);font-size:11px;text-align:center;margin-top:4px">◀ ▶ keyboard · 1080×1080 · צלם כל סליידר עם screenshot tool</p>
+
+<script>
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+const cnt=document.getElementById('cnt');
+const cv=document.getElementById('cv');
+const wrap=document.getElementById('wrap');
+
+function scale(){const s=wrap.offsetWidth/1080;cv.style.transform=`scale(${s})`;wrap.style.height=(1080*s)+'px'}
+function go(i){
+  slides[cur].classList.remove('on');dots[cur].classList.remove('on');
+  cur=((i%10)+10)%10;
+  slides[cur].classList.add('on');dots[cur].classList.add('on');
+  cnt.textContent=`${cur+1} / 10`;
+}
+scale();window.addEventListener('resize',scale);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+</script>
+</body>
+</html>

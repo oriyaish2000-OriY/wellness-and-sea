@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<title>WELLNESS&VENUE — 21:00 Story · מותג</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0A0A0A;font-family:'Heebo',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:28px 20px;gap:20px}
+.ctrl{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:10px 24px}
+.ctrl button{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);color:#C9A84C;border-radius:100px;padding:6px 22px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.ctrl button:hover{background:rgba(201,168,76,.22)}
+.ctrl .lbl{color:rgba(255,255,255,.3);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.ctrl .cnt{color:#C9A84C;font-size:13px;font-weight:700;min-width:40px;text-align:center}
+.dots{display:flex;gap:7px;margin-top:4px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;transition:.2s}
+.dot.on{background:#C9A84C;width:22px;border-radius:4px}
+
+/* Canvas: 9:16 story */
+.wrap{width:min(540px,46vw);position:relative}
+.canvas{width:1080px;height:1920px;position:relative;overflow:hidden;transform-origin:top right}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-between;padding:100px 88px}
+.slide.on{display:flex}
+
+/* Typography */
+.h1{font-size:110px;font-weight:900;line-height:.92;letter-spacing:-2px}
+.h2{font-size:80px;font-weight:900;line-height:1.0;letter-spacing:-1.5px}
+.sub{font-size:30px;font-weight:300;line-height:1.65}
+.brand-wv{font-size:28px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.url{font-size:21px;font-weight:300;opacity:.45}
+.bfoot{display:flex;align-items:center;justify-content:space-between;width:100%}
+.c-gold{color:#C9A84C} .c-sand{color:#F5F0E8} .c-white{color:#FFFFFF}
+
+/* ══ SLIDE BACKGROUNDS ══ */
+
+/* S1 — The sea awaits — deep navy wave */
+.s1{background:linear-gradient(185deg,#030810 0%,#061828 20%,#0A2840 42%,#0E3A5A 65%,#143060 100%)}
+.s1::before{content:'';position:absolute;bottom:0;left:0;right:0;height:400px;background:linear-gradient(0deg,rgba(201,168,76,.1) 0%,transparent 100%)}
+
+/* S2 — Space slogan — dark split */
+.s2{background:#04080F}
+.s2::before{content:'';position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(135deg,#0A1E34 0%,#102848 50%,#152E5A 100%)}
+
+/* S3 — She chooses the view — purple-blue night */
+.s3{background:linear-gradient(185deg,#050310 0%,#0E0828 25%,#1A1050 50%,#2820A0 72%,#1848C0 90%,#2878E0 100%)}
+.s3::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 35% at 85% 15%,rgba(201,168,76,.18) 0%,transparent 68%)}
+
+/* S4 — Good space turns — minimal gold dark */
+.s4{background:#06080A}
+.s4::before{content:'';position:absolute;top:-8%;right:-8%;width:88%;height:88%;background:radial-gradient(ellipse,rgba(201,168,76,.14) 0%,transparent 68%)}
+
+/* S5 — Connections — web of light */
+.s5{background:linear-gradient(185deg,#030810 0%,#060C20 25%,#0A1438 50%,#0D1E50 72%,#102460 100%)}
+</style>
+</head>
+<body>
+
+<div class="ctrl">
+  <span class="lbl">21:00 · STORY · מותג כללי</span>
+  <button onclick="go(cur-1)">→</button>
+  <span class="cnt" id="cnt">1 / 5</span>
+  <button onclick="go(cur+1)">←</button>
+</div>
+
+<div class="wrap" id="wrap">
+<div class="canvas" id="cv">
+
+<!-- S1 · הים מחכה. השיעור מתחיל. · Deep navy wave -->
+<div class="slide s1 on">
+  <!-- Wave SVG at bottom -->
+  <div style="position:absolute;bottom:120px;left:0;right:0;opacity:.18">
+    <svg viewBox="0 0 1080 300" preserveAspectRatio="none" width="1080" height="300">
+      <path d="M0,150 C180,80 360,220 540,150 C720,80 900,220 1080,150 L1080,300 L0,300 Z" fill="#C9A84C"/>
+      <path d="M0,200 C200,120 400,260 600,200 C800,120 1000,260 1080,200 L1080,300 L0,300 Z" fill="rgba(201,168,76,.5)"/>
+    </svg>
+  </div>
+
+  <!-- Center wordmark -->
+  <div style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:48px">
+    <!-- Logo mark -->
+    <div style="width:120px;height:120px;border:2px solid rgba(201,168,76,.4);border-radius:50%;display:flex;align-items:center;justify-content:center">
+      <div style="width:80px;height:80px;border:1px solid rgba(201,168,76,.25);border-radius:50%;display:flex;align-items:center;justify-content:center">
+        <span style="font-size:28px">🌊</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="brand-wv c-gold" style="font-size:36px;margin-bottom:28px">WELLNESS&VENUE</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:600;color:#F5F0E8;line-height:1.1;letter-spacing:-1px">הים מחכה.<br>השיעור מתחיל.</div>
+    </div>
+
+    <div style="width:60px;height:1px;background:rgba(201,168,76,.4)"></div>
+    <div class="sub c-sand" style="font-size:26px;opacity:.55;max-width:700px;text-align:center">מחברים בין מרחבים לאנשים שיודעים מה לעשות איתם</div>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div class="url c-gold" style="text-align:center;display:block;width:100%">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- S2 · המרחב שלך עובד גם כשאתה ישן · Dark split brand -->
+<div class="slide s2">
+  <!-- Gold line accent -->
+  <div style="position:absolute;top:0;bottom:0;right:88px;width:3px;background:linear-gradient(to bottom,transparent,rgba(201,168,76,.5) 20%,rgba(201,168,76,.5) 80%,transparent)"></div>
+
+  <div style="position:relative;z-index:2">
+    <div class="brand-wv c-gold" style="font-size:16px;opacity:.6;margin-bottom:20px">WELLNESS&VENUE</div>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:42px;color:rgba(255,255,255,.35);margin-bottom:16px">for venue owners</div>
+    <div class="h1 c-sand" style="font-size:88px;line-height:.93">המרחב<br>שלך עובד<br>גם כשאתה<br>ישן.</div>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div class="sub c-sand" style="opacity:.55;font-size:26px;margin-bottom:36px">שעות בוקר ריקות הופכות למקור הכנסה פעיל — בלי צוות נוסף.</div>
+    <div class="bfoot">
+      <div class="url c-gold">wellness-and-venue.vercel.app</div>
+      <div class="brand-wv c-sand" style="font-size:12px">W&V</div>
+    </div>
+  </div>
+</div>
+
+<!-- S3 · את בוחרת את הנוף · Night sky empowerment -->
+<div class="slide s3">
+  <div style="position:relative;z-index:2">
+    <div style="font-size:14px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;opacity:.45;color:#A0C0FF;margin-bottom:16px">for instructors</div>
+    <div class="brand-wv c-gold" style="font-size:16px;opacity:.6;margin-bottom:0">WELLNESS&VENUE</div>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;color:rgba(255,255,255,.35);margin-bottom:16px">for instructors</div>
+    <div class="h1 c-sand" style="font-size:92px;line-height:.93">את בוחרת<br>את הנוף.<br>אנחנו<br>דואגים<br>לשאר.</div>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div class="bfoot">
+      <div class="url" style="color:rgba(160,192,255,.5)">wellness-and-venue.vercel.app</div>
+      <div class="brand-wv c-sand" style="font-size:12px">W&V</div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 · מרחב טוב הופך שיעור לחוויה · Minimal gold -->
+<div class="slide s4">
+  <!-- Large decorative quote mark -->
+  <div style="position:absolute;top:60px;left:60px;font-size:400px;line-height:1;color:rgba(201,168,76,.04);font-family:Georgia,serif">"</div>
+
+  <div style="position:relative;z-index:2">
+    <div class="brand-wv c-gold" style="font-size:16px;opacity:.5;margin-bottom:0">WELLNESS&VENUE</div>
+  </div>
+
+  <div style="position:relative;z-index:2;text-align:center">
+    <div style="width:60px;height:1px;background:rgba(201,168,76,.4);margin:0 auto 40px"></div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:600;color:#F5F0E8;line-height:1.1;letter-spacing:-1px">מרחב טוב<br>הופך שיעור<br>לחוויה.</div>
+    <div style="width:60px;height:1px;background:rgba(201,168,76,.4);margin:40px auto 0"></div>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div class="sub c-sand" style="font-size:24px;opacity:.5;text-align:center;margin-bottom:28px">הצטרפו לפלטפורמה שמחברת</div>
+    <div class="url c-gold" style="text-align:center;display:block;width:100%">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- S5 · כי יוגה עם נוף לים · Night connection web -->
+<div class="slide s5">
+  <!-- Star field simulation -->
+  <div style="position:absolute;inset:0;overflow:hidden;opacity:.35">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+      <circle cx="200" cy="300" r="2" fill="rgba(201,168,76,.8)"/>
+      <circle cx="800" cy="200" r="1.5" fill="rgba(255,255,255,.6)"/>
+      <circle cx="450" cy="450" r="1" fill="rgba(255,255,255,.5)"/>
+      <circle cx="900" cy="600" r="2" fill="rgba(201,168,76,.7)"/>
+      <circle cx="150" cy="700" r="1.5" fill="rgba(255,255,255,.4)"/>
+      <circle cx="650" cy="350" r="1" fill="rgba(201,168,76,.6)"/>
+      <circle cx="350" cy="150" r="1.5" fill="rgba(255,255,255,.5)"/>
+      <circle cx="750" cy="800" r="2" fill="rgba(201,168,76,.5)"/>
+      <circle cx="100" cy="500" r="1" fill="rgba(255,255,255,.4)"/>
+      <circle cx="950" cy="400" r="1.5" fill="rgba(255,255,255,.5)"/>
+      <!-- Connections -->
+      <line x1="200" y1="300" x2="450" y2="450" stroke="rgba(201,168,76,.2)" stroke-width="1"/>
+      <line x1="450" y1="450" x2="650" y2="350" stroke="rgba(201,168,76,.15)" stroke-width="1"/>
+      <line x1="650" y1="350" x2="800" y2="200" stroke="rgba(201,168,76,.12)" stroke-width="1"/>
+      <line x1="800" y1="200" x2="900" y2="600" stroke="rgba(201,168,76,.1)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div style="font-size:14px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;opacity:.4;color:#C0C8E0;margin-bottom:16px">for practitioners</div>
+    <div class="brand-wv c-gold" style="font-size:16px;opacity:.55">WELLNESS&VENUE</div>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;color:rgba(255,255,255,.35);margin-bottom:20px">for practitioners</div>
+    <div class="h1 c-sand" style="font-size:88px;line-height:.93">כי יוגה<br>עם נוף לים<br>היא לא<br>אותה<br>יוגה. 🌊</div>
+  </div>
+
+  <div style="position:relative;z-index:2">
+    <div class="sub c-sand" style="opacity:.55;font-size:26px;margin-bottom:28px">מחברים את הים אל השיעור שלך.</div>
+    <div class="bfoot">
+      <div class="url c-gold">wellness-and-venue.vercel.app</div>
+      <div class="brand-wv c-sand" style="font-size:12px">W&V</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /canvas -->
+</div><!-- /wrap -->
+
+<div class="dots" id="dots">
+  <div class="dot on" onclick="go(0)"></div>
+  <div class="dot" onclick="go(1)"></div>
+  <div class="dot" onclick="go(2)"></div>
+  <div class="dot" onclick="go(3)"></div>
+  <div class="dot" onclick="go(4)"></div>
+</div>
+<p style="color:rgba(255,255,255,.2);font-size:11px;text-align:center;margin-top:4px">◀ ▶ keyboard · 1080×1920 · 5 עיצובי מותג ייחודיים</p>
+
+<script>
+const N=5;let cur=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+const cnt=document.getElementById('cnt');
+const cv=document.getElementById('cv');
+const wrap=document.getElementById('wrap');
+function scale(){const s=wrap.offsetWidth/1080;cv.style.transform=`scale(${s})`;wrap.style.height=(1920*s)+'px'}
+function go(i){
+  slides[cur].classList.remove('on');dots[cur].classList.remove('on');
+  cur=((i%N)+N)%N;
+  slides[cur].classList.add('on');dots[cur].classList.add('on');
+  cnt.textContent=`${cur+1} / ${N}`;
+}
+scale();window.addEventListener('resize',scale);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+</script>
+</body>
+</html>
