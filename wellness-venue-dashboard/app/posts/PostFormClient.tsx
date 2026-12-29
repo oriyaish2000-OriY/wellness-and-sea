@@ -113,9 +113,16 @@ function StatusBanner({ post }: { post: Post }) {
       label: 'נכשל',
       desc: post.errorMessage ?? 'הפרסום נכשל.',
     },
+    scheduled: {
+      bg: 'bg-sky-900/20 border-sky-800/40',
+      text: 'text-sky-300',
+      icon: '◷',
+      label: 'מתוזמן',
+      desc: `מתוזמן ל-${formatFullDateTime(post.scheduledAt)} · ${relativeTime(post.scheduledAt)}`,
+    },
   }
 
-  const c = configs[post.status]
+  const c = configs[post.status as keyof typeof configs] ?? configs.draft
 
   return (
     <div className={`flex items-start gap-3 border rounded-xl px-4 py-3 mb-6 ${c.bg}`}>

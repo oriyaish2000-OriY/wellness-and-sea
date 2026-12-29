@@ -1,5 +1,5 @@
 /**
- * WELLNESS&SEA — Commission calculations
+ * WELLNESS&VENUE — Commission calculations
  *
  * All arithmetic is performed in AGOROT (integer) to eliminate floating-point
  * errors.  100 agorot = 1 ILS.
