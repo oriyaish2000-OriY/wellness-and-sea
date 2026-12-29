@@ -48,9 +48,9 @@ const REEL_VIDEOS = [
   `${CDN}/videos/host-demo.mp4`,
 ]
 
-const INSTRUCTOR_IMAGES = [...Array(15)].map((_,i) => `${CDN}/stories/instructor-${i+1}.png`)
-const PRACTITIONER_IMAGES = [...Array(14)].map((_,i) => `${CDN}/stories/practitioner-${i+1}.png`)
-const VENUE_OWNER_IMAGES = [...Array(16)].map((_,i) => `${CDN}/stories/venue-owner-${i+1}.png`)
+const INSTRUCTOR_IMAGES = [...Array(6)].map((_,i) => `${CDN}/stories/instructor-${i+1}.png`)
+const PRACTITIONER_IMAGES = [...Array(6)].map((_,i) => `${CDN}/stories/practitioner-${i+1}.png`)
+const VENUE_OWNER_IMAGES = [...Array(6)].map((_,i) => `${CDN}/stories/venue-owner-${i+1}.png`)
 
 // ─── Caption pools ────────────────────────────────────────────────────────
 

@@ -40,9 +40,9 @@ const REEL_VIDEOS = [
   `${CDN}/videos/host-demo.mp4`,
 ]
 
-const INSTRUCTOR_IMAGES  = Array.from({length:15}, (_,i) => `${CDN}/stories/instructor-${i+1}.png`)
-const PRACTITIONER_IMAGES = Array.from({length:14}, (_,i) => `${CDN}/stories/practitioner-${i+1}.png`)
-const VENUE_OWNER_IMAGES  = Array.from({length:16}, (_,i) => `${CDN}/stories/venue-owner-${i+1}.png`)
+const INSTRUCTOR_IMAGES  = Array.from({length:6}, (_,i) => `${CDN}/stories/instructor-${i+1}.png`)
+const PRACTITIONER_IMAGES = Array.from({length:6}, (_,i) => `${CDN}/stories/practitioner-${i+1}.png`)
+const VENUE_OWNER_IMAGES  = Array.from({length:6}, (_,i) => `${CDN}/stories/venue-owner-${i+1}.png`)
 
 // ─── Captions ────────────────────────────────────────────────────────────────
 

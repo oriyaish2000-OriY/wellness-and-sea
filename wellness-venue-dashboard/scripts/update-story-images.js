@@ -24,10 +24,10 @@ const DRY_RUN = process.argv.includes('--dry-run')
 
 const CDN = 'https://pub-acda276e63404977ae07339dfb0fa2dd.r2.dev/stories'
 
-// Pools expanded 2026-12-28: 1-6 original + 7-16/15/14 new uploads
-const VENUE_OWNER_STORIES  = Array.from({ length: 16 }, (_, i) => `${CDN}/venue-owner-${i + 1}.png`)
-const INSTRUCTOR_STORIES   = Array.from({ length: 15 }, (_, i) => `${CDN}/instructor-${i + 1}.png`)
-const PRACTITIONER_STORIES = Array.from({ length: 14 }, (_, i) => `${CDN}/practitioner-${i + 1}.png`)
+// 2026-12-29: reverted to original 6 — stills were raw Remotion frames (blank gradients)
+const VENUE_OWNER_STORIES  = Array.from({ length: 6 }, (_, i) => `${CDN}/venue-owner-${i + 1}.png`)
+const INSTRUCTOR_STORIES   = Array.from({ length: 6 }, (_, i) => `${CDN}/instructor-${i + 1}.png`)
+const PRACTITIONER_STORIES = Array.from({ length: 6 }, (_, i) => `${CDN}/practitioner-${i + 1}.png`)
 
 const IL_TZ = 'Asia/Jerusalem'
 
