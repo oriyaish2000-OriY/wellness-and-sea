@@ -41,9 +41,9 @@ const REEL_POOL = [
   `${CDN}/videos/venue-owner-pro.mp4`,
   `${CDN}/videos/host-demo.mp4`,
 ]
-const INST_POOL  = Array.from({ length: 6 }, (_, i) => `${CDN}/stories/instructor-${i + 1}.png`)
-const PRAC_POOL  = Array.from({ length: 6 }, (_, i) => `${CDN}/stories/practitioner-${i + 1}.png`)
-const VOWN_POOL  = Array.from({ length: 6 }, (_, i) => `${CDN}/stories/venue-owner-${i + 1}.png`)
+const INST_POOL  = Array.from({ length: 16 }, (_, i) => `${CDN}/stories/instructor-${i + 1}.png`)
+const PRAC_POOL  = Array.from({ length: 16 }, (_, i) => `${CDN}/stories/practitioner-${i + 1}.png`)
+const VOWN_POOL  = Array.from({ length: 11 }, (_, i) => `${CDN}/stories/venue-owner-${i + 1}.png`)
 
 // ── Hashtag sets (agent 3 research) ─────────────────────────────────────────
 const HASH_0900 = [
