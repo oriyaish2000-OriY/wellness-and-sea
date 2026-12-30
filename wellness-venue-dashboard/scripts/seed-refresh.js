@@ -86,16 +86,16 @@ const REEL_POOL_PRAC = [
   `${CDN}/reels/practitioner-join-short.mp4`,
 ]
 
-// ── 21:00 IL (19:00 UTC) — קהילה / brand stories ─────────────
-const VOWN_POOL = [
-  ...Array.from({ length: 11 }, (_, i) => `${CDN}/stories/venue-owner-${i + 1}.png`),
+// ── 21:00 IL (19:00 UTC) — קהילה / brand video stories ──────────────────────
+// Only video items — publisher routes postType='story' + videoUrl → video story (expires 24h)
+const BRAND_VIDEO_POOL = [
   `${CDN}/reels/brand-mission-short.mp4`,
   `${CDN}/reels/brand-israel-short.mp4`,
   `${CDN}/reels/brand-community-short.mp4`,
   `${CDN}/reels/brand-reveal-short.mp4`,
 ]
 
-// legacy aliases (unused slots)
+// legacy alias
 const REEL_POOL = REEL_POOL_HOST
 const INST_POOL  = Array.from({ length: 16 }, (_, i) => `${CDN}/stories/instructor-${i + 1}.png`)
 const PRAC_POOL  = Array.from({ length: 16 }, (_, i) => `${CDN}/stories/practitioner-${i + 1}.png`)
@@ -301,13 +301,19 @@ const CAPTIONS_2100 = [
   `WELLNESS&VENUE.\nמרחב. מדריך. חיבור.\n\n${HASH_2100}`,
 ]
 
-// ── Slots config — audience-matched ──────────────────────────────────────────
-// 09:00 IL = בעלי חלל  · 13:00 IL = מדריכות  · 19:00 IL = פרקטישנרים  · 21:00 IL = קהילה
+// ── Slots config ──────────────────────────────────────────────────────────────
+// 09:00 IL = רילס לפיד (נשאר)  ·  13:00 = סטורי תמונה (נעלם 24h)
+// 19:00 IL = סטורי תמונה (נעלם 24h)  ·  21:00 = סטורי וידאו (נעלם 24h)
+//
+// mediaType: 'video' → sets videoUrl field  |  'image' → sets imageUrl field
+// publisher logic: postType='story' + videoUrl → video story
+//                  postType='story' + imageUrl → image story
+//                  postType='reel'  + videoUrl → IG Reel / FB Video (feed, permanent)
 const SLOTS = [
-  { utcHour: 7,  type: 'reel',  pool: REEL_POOL_HOST, caps: CAPTIONS_0900, label: '09:00 בעלי חלל' },
-  { utcHour: 11, type: 'reel',  pool: REEL_POOL_INST,  caps: CAPTIONS_1300, label: '13:00 מדריכות' },
-  { utcHour: 17, type: 'reel',  pool: REEL_POOL_PRAC,  caps: CAPTIONS_1900, label: '19:00 פרקטישנרים' },
-  { utcHour: 19, type: 'story', pool: VOWN_POOL,        caps: CAPTIONS_2100, label: '21:00 קהילה' },
+  { utcHour: 7,  type: 'reel',  mediaType: 'video', pool: REEL_POOL_HOST, caps: CAPTIONS_0900, label: '09:00 בעלי חלל' },
+  { utcHour: 11, type: 'story', mediaType: 'image', pool: INST_POOL,       caps: CAPTIONS_1300, label: '13:00 מדריכות' },
+  { utcHour: 17, type: 'story', mediaType: 'image', pool: PRAC_POOL,       caps: CAPTIONS_1900, label: '19:00 פרקטישנרים' },
+  { utcHour: 19, type: 'story', mediaType: 'video', pool: BRAND_VIDEO_POOL, caps: CAPTIONS_2100, label: '21:00 קהילה' },
 ]
 
 function pick(pool, last) {
@@ -354,7 +360,7 @@ async function main() {
   const deleted = await clearFuturePosts()
   console.log(`🗑  Cleared ${deleted} future non-published posts\n`)
 
-  const START = new Date('2026-12-30T00:00:00Z')
+  const START = new Date('2026-12-31T00:00:00Z')
   const posts = []
   const lastMedia = {}
 
@@ -368,16 +374,17 @@ async function main() {
       const mediaUrl = pick(slot.pool, lastMedia[slot.utcHour])
       lastMedia[slot.utcHour] = mediaUrl
 
+      const isVideo = slot.mediaType === 'video'
       const id = crypto.randomUUID()
       posts.push({
         id,
         status: 'approved',
         platforms: ['instagram', 'facebook'],
         caption: slot.caps[d],
-        videoUrl:    slot.type === 'reel'  ? mediaUrl : null,
-        imageUrl:    slot.type === 'story' ? mediaUrl : null,
-        igImageUrl:  slot.type === 'story' ? mediaUrl : null,
-        fbImageUrl:  slot.type === 'story' ? mediaUrl : null,
+        videoUrl: isVideo ? mediaUrl : null,
+        imageUrl: isVideo ? null : mediaUrl,
+        igImageUrl:  (!isVideo && slot.type === 'story') ? mediaUrl : null,
+        fbImageUrl:  (!isVideo && slot.type === 'story') ? mediaUrl : null,
         postType: slot.type,
         scheduledAt: date.toISOString(),
         createdAt:   new Date().toISOString(),
@@ -412,7 +419,7 @@ async function main() {
   })
   const lastEnd = new Date(Math.max(...ends.map(e => e.getTime())))
   console.log(`\n✅ ${DRY_RUN ? 'Would seed' : 'Seeded'} ${posts.length} posts`)
-  console.log(`   Start : 30.12.2026`)
+  console.log(`   Start : 31.12.2026`)
   console.log(`   End   : ${dateLabel(lastEnd)}`)
   console.log(`\n⚠️  הוסף תוכן חדש לפני ${dateLabel(lastEnd)} כדי שלא יהיה ריק.`)
   console.log()
