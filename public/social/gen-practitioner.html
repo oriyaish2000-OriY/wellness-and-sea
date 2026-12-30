@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>WELLNESS&amp;VENUE — Practitioner Stories</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: #000;
+  width: 1080px;
+}
+
+.slide {
+  display: none;
+  width: 1080px;
+  height: 1920px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(170deg, #0A0400 0%, #2A0A00 18%, #5A1A00 38%, #8B4000 58%, #C86020 78%, #E8A040 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 70px 60px;
+}
+
+.slide.active {
+  display: flex;
+}
+
+/* Decorative circles */
+.slide::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  right: -180px;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,112,96,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+.slide::after {
+  content: '';
+  position: absolute;
+  bottom: -160px;
+  left: -160px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── LOGO ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(201,168,76,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.logo-text .amp {
+  color: #C9A84C;
+}
+
+/* ── MAIN CONTENT ── */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 10;
+  gap: 40px;
+  padding: 40px 0;
+}
+
+.headline {
+  font-size: 110px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  text-align: center;
+  white-space: pre-line;
+  text-shadow: 0 4px 32px rgba(0,0,0,0.6);
+}
+
+.subtitle {
+  font-size: 36px;
+  font-weight: 300;
+  color: #FFF0D0;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 860px;
+  opacity: 0.9;
+}
+
+/* ── BOTTOM ── */
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.badge {
+  background: linear-gradient(135deg, #C9A84C, #E87060);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 18px 56px;
+  border-radius: 60px;
+  letter-spacing: 1px;
+}
+
+.url-footer {
+  font-size: 22px;
+  font-weight: 400;
+  color: rgba(255,240,208,0.6);
+  letter-spacing: 1px;
+}
+
+/* Horizontal divider line */
+.divider {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">מה אם
+השיעור הבא
+היה על
+טרסה עם
+נוף לים? 🌊</div>
+    <div class="divider"></div>
+    <div class="subtitle">חוויה שהגוף שלך לא ישכח</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">WELLNESS&amp;VENUE</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">המסעדה
+הכי יפה
+בת״א...
+פתוחה
+לשיעורי
+יוגה 👀</div>
+    <div class="divider"></div>
+    <div class="subtitle">ידעת? בוקר שלם של גילוי</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">Discovery</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">אני לא
+אדם
+של בוקר.</div>
+    <div class="divider"></div>
+    <div class="subtitle">עד שהתחלתי לתרגל שם. 🌅 יש מקומות שמשנים את זה.</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">מוזמנת</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">שבוע שעבר:
+גג בנמל.
+השבוע:
+טרסה עם
+ריח ים.</div>
+    <div class="divider"></div>
+    <div class="subtitle">השבוע הבא — ?</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">כל שבוע</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">משהו
+בשיעורי
+הבוקר האלה
+יוצר
+קשרים. 🤍</div>
+    <div class="divider"></div>
+    <div class="subtitle">אולי זה האור. אולי זה הים. בואי תגלי.</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">קהילה</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">הפרופיל
+שלה
+מספר לך
+הכל —
+לפני
+שהגעת.</div>
+    <div class="divider"></div>
+    <div class="subtitle">הסמכות, הסגנון, הדירוגים. בחרי בביטחון.</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">אמינות</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">מחר
+בבוקר.
+יוגה עם
+נוף לים.
+48 שעות
+מראש.</div>
+    <div class="divider"></div>
+    <div class="subtitle">זמינות. מיידית. wellness-and-venue.vercel.app</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">הזמיני עכשיו</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">שיעור
+בחדר
+סגור:
+60 דקות.
+על טרסה
+עם ים:</div>
+    <div class="divider"></div>
+    <div class="subtitle">חוויה שנשארת. 🌊</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">ההבדל</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 9 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">חברה
+שלחה לי
+את הלינק
+הזה:
+״תפסיקי
+לתרגל
+בחדר.״ 😂</div>
+    <div class="divider"></div>
+    <div class="subtitle">היא צדקה.</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">FOMO</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 10 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">ריטריט
+יוגה
+בחו״ל:
+אלפי ₪.
+ביום ג׳
+בבוקר
+על החוף:</div>
+    <div class="divider"></div>
+    <div class="subtitle">הפתעה. 🤭</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">ערך</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 11 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">כי יוגה
+עם נוף לים
+היא לא
+אותה
+יוגה.</div>
+    <div class="divider"></div>
+    <div class="subtitle">הגוף יודע. הנפש מרגישה.</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">WELLNESS&amp;VENUE</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 12 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">הים.
+הגוף.
+הנשמה.</div>
+    <div class="divider"></div>
+    <div class="subtitle">שלושתם ביחד — שעה אחת בבוקר משנה את כל היום</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">חיבור</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 13 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">30 דקות
+מהבית.
+עולם
+אחר.</div>
+    <div class="divider"></div>
+    <div class="subtitle">זה מה שמרחב נכון + מדריכה טובה עושים לשיעור</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">חוויה</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 14 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">בוקר
+ים תיכוני.
+קפה.
+תרגול.</div>
+    <div class="divider"></div>
+    <div class="subtitle">השגרה שמרפאת — מתחילה בבחירה</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">שגרה</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 15 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">שיעור
+שתרצי
+לצלם —
+לא כדי
+לפרסם.
+כדי
+לזכור.</div>
+    <div class="divider"></div>
+    <div class="subtitle">זה מה שמחכה לך</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">חוויה</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<!-- SLIDE 16 -->
+<div class="slide">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="48" height="48" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12 Q6 7 10 12 Q14 17 18 12 Q22 7 24 12" stroke="#C9A84C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M2 17 Q6 12 10 17 Q14 22 18 17" stroke="#E87060" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-text">WELLNESS<span class="amp">&amp;</span>VENUE</div>
+  </div>
+  <div class="content">
+    <div class="headline">מצאי
+את
+החלל
+שלך. 🌊</div>
+    <div class="divider"></div>
+    <div class="subtitle">wellness-and-venue.vercel.app — הרשמי בחינם</div>
+  </div>
+  <div class="bottom">
+    <div class="badge">הצטרפי</div>
+    <div class="url-footer">wellness-and-venue.vercel.app</div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const n = parseInt(new URLSearchParams(location.search).get('slide') || '1');
+  const slides = document.querySelectorAll('.slide');
+  const idx = Math.max(0, Math.min(n - 1, slides.length - 1));
+  if (slides[idx]) slides[idx].classList.add('active');
+})();
+</script>
+</body>
+</html>
