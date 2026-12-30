@@ -40,6 +40,10 @@ const REEL_POOL = [
   `${CDN}/videos/space-owner-v2.mp4`,
   `${CDN}/videos/venue-owner-pro.mp4`,
   `${CDN}/videos/host-demo.mp4`,
+  // 15s host shorts (Dec 2026)
+  `${CDN}/reels/host-list-short.mp4`,
+  `${CDN}/reels/host-dash-short.mp4`,
+  `${CDN}/reels/host-steps-short.mp4`,
 ]
 const INST_POOL  = Array.from({ length: 16 }, (_, i) => `${CDN}/stories/instructor-${i + 1}.png`)
 const PRAC_POOL  = Array.from({ length: 16 }, (_, i) => `${CDN}/stories/practitioner-${i + 1}.png`)
