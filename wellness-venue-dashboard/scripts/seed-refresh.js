@@ -30,7 +30,8 @@ const redis = new Redis({
 const DRY_RUN = process.argv.includes('--dry-run')
 const CDN = 'https://pub-acda276e63404977ae07339dfb0fa2dd.r2.dev'
 
-const REEL_POOL = [
+// ── 09:00 IL (07:00 UTC) — בעלי חלל / space owners ──────────
+const REEL_POOL_HOST = [
   `${CDN}/videos/venue-owner-morning.mp4`,
   `${CDN}/videos/venue-owner-steps.mp4`,
   `${CDN}/videos/venue-owner-space.mp4`,
@@ -40,14 +41,64 @@ const REEL_POOL = [
   `${CDN}/videos/space-owner-v2.mp4`,
   `${CDN}/videos/venue-owner-pro.mp4`,
   `${CDN}/videos/host-demo.mp4`,
-  // 15s host shorts (Dec 2026)
   `${CDN}/reels/host-list-short.mp4`,
   `${CDN}/reels/host-dash-short.mp4`,
   `${CDN}/reels/host-steps-short.mp4`,
+  `${CDN}/reels/host-win-short.mp4`,
+  `${CDN}/reels/host-simple-short.mp4`,
+  `${CDN}/reels/host-types-short.mp4`,
+  `${CDN}/reels/host-passive-short.mp4`,
+  `${CDN}/reels/host-network-short.mp4`,
 ]
+
+// ── 13:00 IL (11:00 UTC) — מדריכות / instructors ─────────────
+const REEL_POOL_INST = [
+  `${CDN}/videos/instructor-morning.mp4`,
+  `${CDN}/videos/instructor-booking.mp4`,
+  `${CDN}/videos/instructor-flow-demo.mp4`,
+  `${CDN}/videos/instructor-app.mp4`,
+  `${CDN}/videos/instructor-demo.mp4`,
+  `${CDN}/videos/instructor-v2.mp4`,
+  `${CDN}/videos/instructors.mp4`,
+  `${CDN}/reels/instructor-find-short.mp4`,
+  `${CDN}/reels/instructor-book-short.mp4`,
+  `${CDN}/reels/instructor-morning-short.mp4`,
+  `${CDN}/reels/instructor-early-short.mp4`,
+  `${CDN}/reels/instructor-space-short.mp4`,
+  `${CDN}/reels/instructor-grow-short.mp4`,
+  `${CDN}/reels/instructors/instructor-dash-short2.mp4`,
+  `${CDN}/reels/instructors/instructor-search-short.mp4`,
+  `${CDN}/reels/instructors/instructor-venue-short.mp4`,
+  `${CDN}/reels/instructors/instructor-book-flow-short.mp4`,
+  `${CDN}/reels/instructors/instructor-flow-full-short.mp4`,
+]
+
+// ── 19:00 IL (17:00 UTC) — פרקטישנרים / practitioners ────────
+const REEL_POOL_PRAC = [
+  `${CDN}/videos/practitioner-app.mp4`,
+  `${CDN}/videos/practitioner-demo.mp4`,
+  `${CDN}/videos/practitioner-v2.mp4`,
+  `${CDN}/videos/practitioners.mp4`,
+  `${CDN}/reels/practitioner-find-short.mp4`,
+  `${CDN}/reels/practitioner-flow-short.mp4`,
+  `${CDN}/reels/practitioner-client-short.mp4`,
+  `${CDN}/reels/practitioner-morning-short.mp4`,
+  `${CDN}/reels/practitioner-join-short.mp4`,
+]
+
+// ── 21:00 IL (19:00 UTC) — קהילה / brand stories ─────────────
+const VOWN_POOL = [
+  ...Array.from({ length: 11 }, (_, i) => `${CDN}/stories/venue-owner-${i + 1}.png`),
+  `${CDN}/reels/brand-mission-short.mp4`,
+  `${CDN}/reels/brand-israel-short.mp4`,
+  `${CDN}/reels/brand-community-short.mp4`,
+  `${CDN}/reels/brand-reveal-short.mp4`,
+]
+
+// legacy aliases (unused slots)
+const REEL_POOL = REEL_POOL_HOST
 const INST_POOL  = Array.from({ length: 16 }, (_, i) => `${CDN}/stories/instructor-${i + 1}.png`)
 const PRAC_POOL  = Array.from({ length: 16 }, (_, i) => `${CDN}/stories/practitioner-${i + 1}.png`)
-const VOWN_POOL  = Array.from({ length: 11 }, (_, i) => `${CDN}/stories/venue-owner-${i + 1}.png`)
 
 // ── Hashtag sets (agent 3 research) ─────────────────────────────────────────
 const HASH_0900 = [
@@ -250,12 +301,13 @@ const CAPTIONS_2100 = [
   `WELLNESS&VENUE.\nמרחב. מדריך. חיבור.\n\n${HASH_2100}`,
 ]
 
-// ── Slots config ─────────────────────────────────────────────────────────────
+// ── Slots config — audience-matched ──────────────────────────────────────────
+// 09:00 IL = בעלי חלל  · 13:00 IL = מדריכות  · 19:00 IL = פרקטישנרים  · 21:00 IL = קהילה
 const SLOTS = [
-  { utcHour: 7,  type: 'reel',  pool: REEL_POOL, caps: CAPTIONS_0900, label: '09:00 reel' },
-  { utcHour: 11, type: 'story', pool: INST_POOL,  caps: CAPTIONS_1300, label: '13:00 story' },
-  { utcHour: 17, type: 'story', pool: PRAC_POOL,  caps: CAPTIONS_1900, label: '19:00 story' },
-  { utcHour: 19, type: 'story', pool: VOWN_POOL,  caps: CAPTIONS_2100, label: '21:00 story' },
+  { utcHour: 7,  type: 'reel',  pool: REEL_POOL_HOST, caps: CAPTIONS_0900, label: '09:00 בעלי חלל' },
+  { utcHour: 11, type: 'reel',  pool: REEL_POOL_INST,  caps: CAPTIONS_1300, label: '13:00 מדריכות' },
+  { utcHour: 17, type: 'reel',  pool: REEL_POOL_PRAC,  caps: CAPTIONS_1900, label: '19:00 פרקטישנרים' },
+  { utcHour: 19, type: 'story', pool: VOWN_POOL,        caps: CAPTIONS_2100, label: '21:00 קהילה' },
 ]
 
 function pick(pool, last) {

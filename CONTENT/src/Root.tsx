@@ -30,6 +30,11 @@ import { VenueOwnerStory } from "./compositions/VenueOwnerStory";
 import { HostListShort } from "./compositions/HostListShort";
 import { HostDashShort } from "./compositions/HostDashShort";
 import { HostStepsShort } from "./compositions/HostStepsShort";
+import { InstructorFindShort, InstructorBookShort, InstructorMorningShort, InstructorEarlyShort, InstructorSpaceShort, InstructorGrowShort } from "./compositions/InstructorShorts";
+import { PractitionerFindShort, PractitionerFlowShort, PractitionerClientShort, PractitionerMorningShort, PractitionerJoinShort } from "./compositions/PractitionerShorts";
+import { HostWinShort, HostSimpleShort, HostTypesShort, HostPassiveShort, HostNetworkShort } from "./compositions/HostExtraShorts";
+import { BrandMissionShort, BrandIsraelShort, BrandCommunityShort, BrandRevealShort } from "./compositions/BrandShorts";
+import { InstructorDashShort2, InstructorSearchShort, InstructorVenueShort, InstructorBookFlowShort, InstructorFlowFullShort } from "./compositions/InstructorFlowShorts";
 
 // 30fps × 30s = 900 frames per video
 // 1080×1920 = 9:16 (Reels, Stories, TikTok)
@@ -317,6 +322,38 @@ export const RemotionRoot: React.FC = () => (
       height={H}
       defaultProps={{}}
     />
+
+    {/* ── INSTRUCTOR SHORTS (20 × 15s) ── */}
+    {[
+      { id: "InstructorFindShort",        component: InstructorFindShort },
+      { id: "InstructorBookShort",        component: InstructorBookShort },
+      { id: "InstructorMorningShort",     component: InstructorMorningShort },
+      { id: "InstructorEarlyShort",       component: InstructorEarlyShort },
+      { id: "InstructorSpaceShort",       component: InstructorSpaceShort },
+      { id: "InstructorGrowShort",        component: InstructorGrowShort },
+      { id: "PractitionerFindShort",      component: PractitionerFindShort },
+      { id: "PractitionerFlowShort",      component: PractitionerFlowShort },
+      { id: "PractitionerClientShort",    component: PractitionerClientShort },
+      { id: "PractitionerMorningShort",   component: PractitionerMorningShort },
+      { id: "PractitionerJoinShort",      component: PractitionerJoinShort },
+      { id: "HostWinShort",               component: HostWinShort },
+      { id: "HostSimpleShort",            component: HostSimpleShort },
+      { id: "HostTypesShort",             component: HostTypesShort },
+      { id: "HostPassiveShort",           component: HostPassiveShort },
+      { id: "HostNetworkShort",           component: HostNetworkShort },
+      { id: "BrandMissionShort",          component: BrandMissionShort },
+      { id: "BrandIsraelShort",           component: BrandIsraelShort },
+      { id: "BrandCommunityShort",        component: BrandCommunityShort },
+      { id: "BrandRevealShort",           component: BrandRevealShort },
+      { id: "InstructorDashShort2",       component: InstructorDashShort2 },
+      { id: "InstructorSearchShort",      component: InstructorSearchShort },
+      { id: "InstructorVenueShort",       component: InstructorVenueShort },
+      { id: "InstructorBookFlowShort",    component: InstructorBookFlowShort },
+      { id: "InstructorFlowFullShort",    component: InstructorFlowFullShort },
+    ].map(({ id, component }) => (
+      <Composition key={id} id={id} component={component}
+        durationInFrames={450} fps={FPS} width={W} height={H} defaultProps={{}} />
+    ))}
 
     {/* ── LOGO ASSETS ── */}
     <Composition
